@@ -201,11 +201,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 .saas-table th.text-right { text-align: right; }
 .saas-table th.text-center { text-align: center; }
+:where(.saas-table td) {
+    color: var(--text-primary);
+    font-size: 14px;
+}
 .saas-table td {
     padding: 14px 18px;
     border-bottom: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    font-size: 14px;
     vertical-align: middle;
 }
 .saas-table tbody tr {

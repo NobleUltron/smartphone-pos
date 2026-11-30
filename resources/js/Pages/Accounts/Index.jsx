@@ -981,10 +981,10 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                                                 </div>
                                             )}
                                         </td>
-                                        <td className="text-right font-black text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                                        <td className={`text-right font-black text-xs font-mono ${isInflow ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-slate-600'}`}>
                                             {isInflow ? `+ UGX ${Number(trx.amount).toLocaleString()}` : '—'}
                                         </td>
-                                        <td className="text-right font-black text-xs font-mono text-rose-600 dark:text-rose-400">
+                                        <td className={`text-right font-black text-xs font-mono ${isOutflow ? 'text-rose-600 dark:text-rose-400' : 'text-slate-300 dark:text-slate-600'}`}>
                                             {isOutflow ? `- UGX ${Number(trx.amount).toLocaleString()}` : '—'}
                                         </td>
                                         <td className="text-right font-bold text-xs font-mono text-slate-900 dark:text-white">
