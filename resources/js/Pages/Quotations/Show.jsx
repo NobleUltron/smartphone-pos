@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
@@ -244,7 +246,7 @@ export default function QuotationsShow({ quotation }) {
                                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">
                                     Payment Terms
                                 </label>
-                                <select
+                                <Select
                                     value={convertForm.data.payment_terms}
                                     onChange={e => {
                                         const terms = e.target.value;
@@ -265,19 +267,19 @@ export default function QuotationsShow({ quotation }) {
                                     <option value="Net 15">Net 15 Days</option>
                                     <option value="Net 60">Net 60 Days</option>
                                     <option value="Immediate">Due on Delivery</option>
-                                </select>
+                                </Select>
                             </div>
 
                             <div className="space-y-1">
                                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">
                                     Payment Due Date
                                 </label>
-                                <input
-                                    type="date"
+                                <DatePicker
+                                    size="sm"
+                                    className="w-full !py-2"
+                                    placeholder="Select due date"
                                     value={convertForm.data.due_date}
-                                    onChange={e => convertForm.setData('due_date', e.target.value)}
-                                    className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                                    required
+                                    onChange={val => convertForm.setData('due_date', val)}
                                 />
                             </div>
                         </div>

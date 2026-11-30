@@ -3,6 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
 import Card from '@/Components/SaaS/Card';
 import Button from '@/Components/SaaS/Button';
 import DataTable from '@/Components/SaaS/DataTable';
@@ -229,10 +230,10 @@ export default function InvoicesIndex({ invoices, filters, metrics }) {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <select
+                            <Select
                                 value={paymentStatus}
                                 onChange={e => setPaymentStatus(e.target.value)}
-                                className="saas-input sm:w-52"
+                                className="w-full sm:w-52"
                             >
                                 <option value="all">All Payment Statuses</option>
                                 <option value="Unpaid">Unpaid</option>
@@ -240,7 +241,7 @@ export default function InvoicesIndex({ invoices, filters, metrics }) {
                                 <option value="Paid">Fully Paid</option>
                                 <option value="Overdue">Overdue</option>
                                 <option value="Cancelled">Cancelled</option>
-                            </select>
+                            </Select>
                             {(search || paymentStatus !== 'all') && (
                                 <Button variant="secondary" onClick={() => { setSearch(''); setPaymentStatus('all'); }}>
                                     Clear

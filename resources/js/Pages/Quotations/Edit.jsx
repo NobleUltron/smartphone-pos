@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -135,7 +137,7 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Client / Company *
                                 </label>
-                                <select
+                                <Select
                                     value={data.customer_id}
                                     onChange={e => setData('customer_id', e.target.value)}
                                     className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
@@ -147,7 +149,7 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                             {c.company_name ? `${c.company_name} (${c.name})` : c.name} — {c.phone}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                                 {errors.customer_id && <p className="text-red-500 text-[11px]">{errors.customer_id}</p>}
                             </div>
 
@@ -155,7 +157,7 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Quotation Status *
                                 </label>
-                                <select
+                                <Select
                                     value={data.status}
                                     onChange={e => setData('status', e.target.value)}
                                     className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
@@ -165,7 +167,7 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                     <option value="Sent">Sent to Client</option>
                                     <option value="Approved">Approved by Client</option>
                                     <option value="Rejected">Rejected</option>
-                                </select>
+                                </Select>
                                 {errors.status && <p className="text-red-500 text-[11px]">{errors.status}</p>}
                             </div>
                         </div>
@@ -175,12 +177,12 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Issue Date *
                                 </label>
-                                <input
-                                    type="date"
+                                <DatePicker
+                                    size="sm"
+                                    className="w-full !py-2"
+                                    placeholder="Select issue date"
                                     value={data.issue_date}
-                                    onChange={e => setData('issue_date', e.target.value)}
-                                    className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                                    required
+                                    onChange={val => setData('issue_date', val)}
                                 />
                                 {errors.issue_date && <p className="text-red-500 text-[11px]">{errors.issue_date}</p>}
                             </div>
@@ -189,12 +191,12 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Valid Until *
                                 </label>
-                                <input
-                                    type="date"
+                                <DatePicker
+                                    size="sm"
+                                    className="w-full !py-2"
+                                    placeholder="Select expiry date"
                                     value={data.valid_until}
-                                    onChange={e => setData('valid_until', e.target.value)}
-                                    className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                                    required
+                                    onChange={val => setData('valid_until', val)}
                                 />
                                 {errors.valid_until && <p className="text-red-500 text-[11px]">{errors.valid_until}</p>}
                             </div>
@@ -258,7 +260,7 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                         {item.type === 'product' ? (
                                             <div className="md:col-span-5 space-y-1">
                                                 <label className="text-[10px] font-bold uppercase text-slate-500">Select Product (Inventory)</label>
-                                                <select
+                                                <Select
                                                     value={item.product_id}
                                                     onChange={e => handleItemChange(index, 'product_id', e.target.value)}
                                                     className="w-full text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
@@ -269,7 +271,7 @@ export default function QuotationsEdit({ quotation, customers, products }) {
                                                             {p.brand?.name ? `${p.brand.name} ` : ''}{p.model_name} (Stock: {p.type === 'serialized' ? (p.in_stock_imeis_count ?? 0) : p.quantity}) — UGX {Number(p.selling_price ?? p.base_price ?? 0).toLocaleString()}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </div>
                                         ) : (
                                             <div className="md:col-span-5 space-y-1">

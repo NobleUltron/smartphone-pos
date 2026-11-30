@@ -1,8 +1,9 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState } from 'react';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import toast from 'react-hot-toast';
 import { 
-    BarChart3, TrendingUp, DollarSign, Smartphone, Users2, Activity, Tags, Wallet, Package, Wrench, Sparkles, Handshake, Layers, ArrowUpRight, Receipt, CheckCircle, FileSpreadsheet, X, AlertTriangle 
+    BarChart3, TrendingUp, DollarSign, Smartphone, Users2, Activity, Tags, Wallet, Package, Wrench, Sparkles, Handshake, Layers, ArrowUpRight, Receipt, CheckCircle, FileSpreadsheet, X, AlertTriangle, Calendar, ChevronDown, Check
 } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Sector } from 'recharts';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -10,6 +11,8 @@ import Card from '@/Components/SaaS/Card';
 import Badge from '@/Components/SaaS/Badge';
 import Button from '@/Components/SaaS/Button';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Dropdown from '@/Components/Dropdown';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import Modal from '@/Components/Modal';
 
 const COLORS = ['#4F46E5', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#3B82F6', '#EC4899', '#14B8A6'];
@@ -107,10 +110,18 @@ export default function ReportsIndex({
         );
     };
     
-    const handlePeriodChange = (e) => {
+    const periodOptions = [
+        { value: 'today', label: 'Today' },
+        { value: 'week', label: 'This Week' },
+        { value: 'month', label: 'This Month' },
+        { value: 'year', label: 'This Year' },
+        { value: 'all', label: 'All Time' },
+    ];
+
+    const handlePeriodSelect = (nextPeriod) => {
         setDateFrom('');
         setDateTo('');
-        router.get('/reports', { period: e.target.value }, { preserveState: true, preserveScroll: true });
+        router.get('/reports', { period: nextPeriod }, { preserveState: true, preserveScroll: true });
     };
 
     const handleCustomDateApply = (nextFrom, nextTo) => {
@@ -121,9 +132,14 @@ export default function ReportsIndex({
         router.get('/reports', params, { preserveState: true, preserveScroll: true });
     };
 
+    const activePeriodOption = periodOptions.find((o) => o.value === period);
+    const periodButtonLabel = period === 'custom'
+        ? 'Custom Range'
+        : (activePeriodOption?.label || 'Today');
+
     const periodLabel = period === 'custom'
         ? `${dateFrom || 'Start'} to ${dateTo || 'Today'}`
-        : (period === 'all' ? 'All Time' : period.charAt(0).toUpperCase() + period.slice(1));
+        : (activePeriodOption?.label || period.charAt(0).toUpperCase() + period.slice(1));
 
     const netOperatingProfit = Number(metrics?.netOperatingProfit ?? ((metrics?.grossProfit || 0) - (metrics?.operatingExpenses || 0)));
     const netMarginPct = (metrics?.salesVolume || 0) > 0
@@ -153,37 +169,63 @@ export default function ReportsIndex({
                             <TrendingUp size={14} />
                             <span>Daily Z-Report</span>
                         </Link>
-                        <select 
-                            className="bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold py-2 px-3 outline-none focus:ring-2 focus:ring-indigo-400/40 backdrop-blur-md transition-all cursor-pointer" 
-                            value={period} 
-                            onChange={handlePeriodChange}
-                        >
-                            <option value="today" className="bg-slate-900 text-white">Today</option>
-                            <option value="week" className="bg-slate-900 text-white">This Week</option>
-                            <option value="month" className="bg-slate-900 text-white">This Month</option>
-                            <option value="year" className="bg-slate-900 text-white">This Year</option>
-                            <option value="all" className="bg-slate-900 text-white">All Time</option>
-                            {period === 'custom' && <option value="custom" className="bg-slate-900 text-white">Custom Range</option>}
-                        </select>
-                        <input
-                            type="date"
+                        <Dropdown>
+                            <Dropdown.Trigger>
+                                <button
+                                    type="button"
+                                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl text-xs font-bold py-2 px-3.5 outline-none focus:ring-2 focus:ring-indigo-400/50 backdrop-blur-md transition-all cursor-pointer"
+                                >
+                                    <Calendar size={14} className="text-indigo-300 shrink-0" />
+                                    <span>{periodButtonLabel}</span>
+                                    <ChevronDown size={14} className="text-slate-300 shrink-0" />
+                                </button>
+                            </Dropdown.Trigger>
+                            <Dropdown.Content
+                                align="right"
+                                width="48"
+                                contentClasses="bg-white dark:bg-[#0f172a] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 py-1.5 overflow-hidden text-left font-sans"
+                            >
+                                {periodOptions.map((opt) => {
+                                    const isSelected = period === opt.value;
+                                    return (
+                                        <button
+                                            key={opt.value}
+                                            type="button"
+                                            onClick={() => handlePeriodSelect(opt.value)}
+                                            className={`w-full flex items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold transition-colors ${
+                                                isSelected
+                                                    ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold'
+                                                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5'
+                                            }`}
+                                        >
+                                            <span>{opt.label}</span>
+                                            {isSelected && <Check size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0" />}
+                                        </button>
+                                    );
+                                })}
+                            </Dropdown.Content>
+                        </Dropdown>
+                        <DatePicker
+                            variant="hero"
+                            align="right"
                             value={dateFrom}
-                            onChange={(e) => {
-                                setDateFrom(e.target.value);
-                                handleCustomDateApply(e.target.value, dateTo);
-                            }}
-                            className="bg-white/10 text-white border border-white/20 rounded-xl text-xs font-semibold py-2 px-2.5 outline-none focus:ring-2 focus:ring-indigo-400/40"
+                            placeholder="From Date"
                             title="From Date"
-                        />
-                        <input
-                            type="date"
-                            value={dateTo}
-                            onChange={(e) => {
-                                setDateTo(e.target.value);
-                                handleCustomDateApply(dateFrom, e.target.value);
+                            onChange={(val) => {
+                                setDateFrom(val);
+                                handleCustomDateApply(val, dateTo);
                             }}
-                            className="bg-white/10 text-white border border-white/20 rounded-xl text-xs font-semibold py-2 px-2.5 outline-none focus:ring-2 focus:ring-indigo-400/40"
+                        />
+                        <DatePicker
+                            variant="hero"
+                            align="right"
+                            value={dateTo}
+                            placeholder="To Date"
                             title="To Date"
+                            onChange={(val) => {
+                                setDateTo(val);
+                                handleCustomDateApply(dateFrom, val);
+                            }}
                         />
                     </div>
                 }
@@ -921,7 +963,7 @@ export default function ReportsIndex({
 
                             <div>
                                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Pay From Business Wallet *</label>
-                                <select
+                                <Select
                                     className="saas-input w-full font-medium"
                                     value={payoutForm.data.payment_account_id}
                                     onChange={e => payoutForm.setData('payment_account_id', e.target.value)}
@@ -933,7 +975,7 @@ export default function ReportsIndex({
                                             {acc.name} — Bal: UGX {Number(acc.current_balance || 0).toLocaleString()}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                                 <p className="text-[11px] text-slate-500 mt-1">
                                     Records a <strong>Staff Commission</strong> operating expense and deducts from Treasury (and Cash Drawer if paying from open Till).
                                 </p>

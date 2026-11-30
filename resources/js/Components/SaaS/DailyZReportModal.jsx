@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { usePage } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import toast from 'react-hot-toast';
 import {
     X,
@@ -227,12 +228,13 @@ export default function DailyZReportModal({ show, onClose }) {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <input
-                            type="date"
+                        <DatePicker
                             value={selectedDate}
                             max={todayStr}
-                            onChange={(e) => setSelectedDate(e.target.value)}
-                            className="px-3 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                            size="sm"
+                            align="right"
+                            className="font-bold"
+                            onChange={(val) => val && setSelectedDate(val)}
                         />
                         <button
                             type="button"

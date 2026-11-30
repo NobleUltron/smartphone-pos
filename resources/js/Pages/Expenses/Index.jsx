@@ -7,6 +7,8 @@ import {
     AlertTriangle, ShoppingBag, Lock, Wallet
 } from 'lucide-react';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import Card from '@/Components/SaaS/Card';
 import Badge from '@/Components/SaaS/Badge';
 import Button from '@/Components/SaaS/Button';
@@ -268,59 +270,61 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                             </div>
 
                             {/* Category */}
-                            <select
+                            <Select
                                 value={category}
                                 onChange={e => setCategory(e.target.value)}
-                                className={`saas-input ${is_admin_or_manager ? 'lg:col-span-3' : 'lg:col-span-4'}`}
+                                className={`w-full ${is_admin_or_manager ? 'lg:col-span-3' : 'lg:col-span-4'}`}
                             >
                                 <option value="all">All Categories</option>
                                 {categories.map(c => <option key={c} value={c}>{c}</option>)}
-                            </select>
+                            </Select>
 
                             {/* Cashier (admin only) */}
                             {is_admin_or_manager && (
-                                <select
+                                <Select
                                     value={cashierId}
                                     onChange={e => setCashierId(e.target.value)}
-                                    className="saas-input lg:col-span-2"
+                                    className="w-full lg:col-span-2"
                                 >
                                     <option value="all">All Staff</option>
                                     {cashiers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                                </select>
+                                </Select>
                             )}
 
                             {/* Date shortcut */}
-                            <select
+                            <Select
                                 value={dateFilter}
                                 onChange={e => { setDateFilter(e.target.value); setDateFrom(''); setDateTo(''); }}
-                                className={`saas-input ${is_admin_or_manager ? 'lg:col-span-3' : 'lg:col-span-4'}`}
+                                className={`w-full ${is_admin_or_manager ? 'lg:col-span-3' : 'lg:col-span-4'}`}
                             >
                                 <option value="">All Dates</option>
                                 <option value="today">Today</option>
                                 <option value="yesterday">Yesterday</option>
                                 <option value="this_week">This Week</option>
                                 <option value="this_month">This Month</option>
-                            </select>
+                            </Select>
                         </div>
 
                         {/* Custom Date Range & Active Filter Bar */}
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Custom Range:</span>
-                                <input
-                                    type="date"
+                                <DatePicker
                                     value={dateFrom}
-                                    onChange={e => { setDateFrom(e.target.value); setDateFilter(''); }}
+                                    placeholder="From Date"
                                     title="From date"
-                                    className="saas-input !py-2 !px-3 !text-xs w-full sm:!w-40"
+                                    size="sm"
+                                    className="w-full sm:w-40 !py-2"
+                                    onChange={val => { setDateFrom(val); setDateFilter(''); }}
                                 />
                                 <span className="text-xs text-slate-400">to</span>
-                                <input
-                                    type="date"
+                                <DatePicker
                                     value={dateTo}
-                                    onChange={e => { setDateTo(e.target.value); setDateFilter(''); }}
+                                    placeholder="To Date"
                                     title="To date"
-                                    className="saas-input !py-2 !px-3 !text-xs w-full sm:!w-40"
+                                    size="sm"
+                                    className="w-full sm:w-40 !py-2"
+                                    onChange={val => { setDateTo(val); setDateFilter(''); }}
                                 />
                             </div>
 
@@ -517,7 +521,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                     <form onSubmit={handleAdd} className="space-y-4">
                         <div className="space-y-1.5">
                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Category *</label>
-                            <select
+                            <Select
                                 value={addForm.data.category}
                                 onChange={e => {
                                     const cat = e.target.value;
@@ -539,7 +543,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                                         <option key={c} value={c}>{c}</option>
                                     ))}
                                 </optgroup>
-                            </select>
+                            </Select>
                             {addForm.errors.category && <p className="text-xs text-rose-500">{addForm.errors.category}</p>}
                         </div>
 
@@ -549,7 +553,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                                 <label className="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider flex items-center justify-between">
                                     <span>Float Source (Where is money from?) *</span>
                                 </label>
-                                <select
+                                <Select
                                     className="w-full bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 focus:border-emerald-500 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white shadow-sm"
                                     value={addForm.data.source_account_id}
                                     onChange={e => addForm.setData('source_account_id', e.target.value)}
@@ -561,7 +565,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                                         </option>
                                     ))}
                                     <option value="external">External / Owner Cash (Direct Injection)</option>
-                                </select>
+                                </Select>
                                 {addForm.errors.source_account_id && (
                                     <p className="text-xs text-rose-600 dark:text-rose-400 font-bold mt-1">{addForm.errors.source_account_id}</p>
                                 )}
@@ -577,7 +581,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                         {addForm.data.category !== 'Cash In' && accounts.length > 0 && (
                             <div className="space-y-1.5">
                                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Paid From Account *</label>
-                                <select
+                                <Select
                                     className="w-full border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:border-rose-400 focus:ring-rose-400"
                                     value={addForm.data.payment_account_id || (tillAccount?.id || '')}
                                     onChange={e => addForm.setData('payment_account_id', e.target.value)}
@@ -587,7 +591,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                                             {acc.name} ({acc.provider || acc.type}) — Bal: UGX {Number(acc.current_balance || 0).toLocaleString()}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                                 {addForm.errors.payment_account_id && <p className="text-xs text-rose-500 font-bold">{addForm.errors.payment_account_id}</p>}
                             </div>
                         )}
@@ -664,7 +668,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                     <form onSubmit={handleEdit} className="space-y-4">
                         <div className="space-y-1.5">
                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Category *</label>
-                            <select
+                            <Select
                                 value={editForm.data.category}
                                 onChange={e => editForm.setData('category', e.target.value)}
                                 disabled={selected?.category === 'Cash In'}
@@ -675,7 +679,7 @@ export default function Index({ auth, expenses, summary, filters, cashiers, cate
                                 ) : (
                                     EDITABLE_OUTFLOW_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)
                                 )}
-                            </select>
+                            </Select>
                             {editForm.errors.category && <p className="text-xs text-rose-500">{editForm.errors.category}</p>}
                         </div>
 

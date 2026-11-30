@@ -3,6 +3,8 @@ import { Head, Link, router, useForm } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import DataTable from '@/Components/SaaS/DataTable';
 import Pagination from '@/Components/SaaS/Pagination';
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import Modal from '@/Components/Modal';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
@@ -286,13 +288,14 @@ export default function AccountShow({ account, allAccounts, transactions, trends
                                 />
                             </div>
 
-                            <select
+                            <Select
                                 value={selectedType}
                                 onChange={e => {
                                     setSelectedType(e.target.value);
                                     handleFilter({ type: e.target.value });
                                 }}
-                                className="text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-indigo-500 py-1.5"
+                                size="sm"
+                                className="min-w-[140px]"
                             >
                                 <option value="all">All Types</option>
                                 <option value="inflow">Inflows (+)</option>
@@ -300,7 +303,7 @@ export default function AccountShow({ account, allAccounts, transactions, trends
                                 <option value="transfer_in">Transfers In</option>
                                 <option value="transfer_out">Transfers Out</option>
                                 <option value="adjustment">Adjustments</option>
-                            </select>
+                            </Select>
 
                             <button
                                 onClick={() => handleFilter()}
@@ -522,7 +525,7 @@ export default function AccountShow({ account, allAccounts, transactions, trends
                             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 Destination Account (Credit) *
                             </label>
-                            <select
+                            <Select
                                 className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                                 value={transferForm.data.to_account_id}
                                 onChange={e => transferForm.setData('to_account_id', e.target.value)}
@@ -533,7 +536,7 @@ export default function AccountShow({ account, allAccounts, transactions, trends
                                         {acc.name} (Balance: UGX {Number(acc.current_balance).toLocaleString()})
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                             {transferForm.errors.to_account_id && <p className="text-xs text-rose-500 font-bold">{transferForm.errors.to_account_id}</p>}
                         </div>
 
@@ -748,21 +751,23 @@ export default function AccountShow({ account, allAccounts, transactions, trends
                     <div className="space-y-3">
                         <div className="space-y-1.5">
                             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Start Date (Optional)</label>
-                            <input 
-                                type="date"
-                                className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                            <DatePicker
+                                size="md"
+                                className="w-full"
+                                placeholder="Select start date"
                                 value={statementStart}
-                                onChange={e => setStatementStart(e.target.value)}
+                                onChange={val => setStatementStart(val)}
                             />
                         </div>
 
                         <div className="space-y-1.5">
                             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">End Date (Optional)</label>
-                            <input 
-                                type="date"
-                                className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                            <DatePicker
+                                size="md"
+                                className="w-full"
+                                placeholder="Select end date"
                                 value={statementEnd}
-                                onChange={e => setStatementEnd(e.target.value)}
+                                onChange={val => setStatementEnd(val)}
                             />
                         </div>
                     </div>

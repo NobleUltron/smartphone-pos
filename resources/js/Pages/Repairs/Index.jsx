@@ -8,6 +8,7 @@ import {
     DollarSign, Package, MessageSquare, FileSpreadsheet, Receipt
 } from 'lucide-react';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
 import Button from '@/Components/SaaS/Button';
 import Card from '@/Components/SaaS/Card';
 import TextInput from '@/Components/TextInput';
@@ -299,21 +300,21 @@ Thank you.`;
                             />
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-3">
-                            <select
+                            <Select
                                 value={technicianFilter}
                                 onChange={(e) => setTechnicianFilter(e.target.value)}
-                                className="saas-input lg:w-44"
+                                className="w-full lg:w-44"
                             >
                                 <option value="All">All Technicians</option>
                                 <option value="unassigned">Unassigned</option>
                                 {technicians.map(t => (
                                     <option key={t.id} value={t.id}>{t.name}</option>
                                 ))}
-                            </select>
-                            <select
+                            </Select>
+                            <Select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                className="saas-input lg:w-40"
+                                className="w-full lg:w-40"
                             >
                                 <option value="All">All Statuses</option>
                                 <option value="Pending">Pending</option>
@@ -321,7 +322,7 @@ Thank you.`;
                                 <option value="Completed">Completed</option>
                                 <option value="Delivered">Delivered</option>
                                 <option value="Cancelled">Cancelled</option>
-                            </select>
+                            </Select>
                             {(searchTerm || statusFilter !== 'All' || technicianFilter !== 'All') && (
                                 <Button
                                     variant="secondary"

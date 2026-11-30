@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm, Link } from '@inertiajs/react';
@@ -176,7 +177,7 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
                                             <span>Float Source</span>
                                             <span className="text-[10px] text-slate-400 font-semibold lowercase">where is cash drawn from?</span>
                                         </label>
-                                        <select
+                                        <Select
                                             className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-rose-500 focus:ring-rose-500 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-sm"
                                             value={openForm.data.source_account_id}
                                             onChange={e => openForm.setData('source_account_id', e.target.value)}
@@ -198,7 +199,7 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
                                                 </optgroup>
                                             )}
                                             <option value="external">External / Owner Cash (Direct Injection from personal wallet)</option>
-                                        </select>
+                                        </Select>
                                         {Number(openForm.data.starting_cash) > Number(tillAccount?.current_balance || 0) && openForm.data.source_account_id === 'existing' && (
                                             <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-[11px] text-amber-800 dark:text-amber-200 font-medium">
                                                 ⚠️ Register balance on the books is <strong>UGX {Number(tillAccount?.current_balance || 0).toLocaleString()}</strong>. To prevent ghost money, please select <strong>Shop Safe</strong> or <strong>External / Owner Cash</strong>.
@@ -553,7 +554,7 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
                                     <form onSubmit={handleLogExpense} className="space-y-4">
                                         <div className="space-y-1.5">
                                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Transaction Type / Category *</label>
-                                            <select 
+                                            <Select 
                                                 className="w-full bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 focus:border-rose-500 focus:ring-rose-500 rounded-xl px-3.5 py-2.5 text-sm font-semibold shadow-sm"
                                                 value={expenseForm.data.category}
                                                 onChange={e => {
@@ -577,7 +578,7 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
                                                     <option value="Utilities">Utilities</option>
                                                     <option value="Other">Other Expense</option>
                                                 </optgroup>
-                                            </select>
+                                            </Select>
                                         </div>
 
                                         {/* Float Source Selector - for Cash In */}
@@ -586,7 +587,7 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
                                                 <label className="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider flex items-center justify-between">
                                                     <span>Float Source (Where is money from?) *</span>
                                                 </label>
-                                                <select
+                                                <Select
                                                     className="w-full bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 focus:border-emerald-500 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 dark:text-white shadow-sm"
                                                     value={expenseForm.data.source_account_id}
                                                     onChange={e => expenseForm.setData('source_account_id', e.target.value)}
@@ -598,7 +599,7 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
                                                         </option>
                                                     ))}
                                                     <option value="external">External / Owner Cash (Direct Injection)</option>
-                                                </select>
+                                                </Select>
                                                 {expenseForm.errors.source_account_id && (
                                                     <p className="text-xs text-rose-600 dark:text-rose-400 font-bold mt-1">{expenseForm.errors.source_account_id}</p>
                                                 )}

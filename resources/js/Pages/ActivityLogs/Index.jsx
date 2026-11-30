@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, router } from '@inertiajs/react';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import Card from '@/Components/SaaS/Card';
 import Button from '@/Components/SaaS/Button';
 import Badge from '@/Components/SaaS/Badge';
@@ -90,8 +92,8 @@ export default function ActivityLogsIndex({ auth, logs, users, modules, filters 
                             </div>
 
                             <div className="lg:col-span-4">
-                                <select
-                                    className="saas-input w-full"
+                                <Select
+                                    className="w-full"
                                     value={selectedModule}
                                     onChange={(e) => setSelectedModule(e.target.value)}
                                 >
@@ -99,12 +101,12 @@ export default function ActivityLogsIndex({ auth, logs, users, modules, filters 
                                     {modules.map((mod) => (
                                         <option key={mod} value={mod}>{mod}</option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
 
                             <div className="lg:col-span-3">
-                                <select
-                                    className="saas-input w-full"
+                                <Select
+                                    className="w-full"
                                     value={selectedUser}
                                     onChange={(e) => setSelectedUser(e.target.value)}
                                 >
@@ -112,27 +114,29 @@ export default function ActivityLogsIndex({ auth, logs, users, modules, filters 
                                     {users.map((u) => (
                                         <option key={u.id} value={u.id}>{u.name} ({u.role})</option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
                         </div>
 
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Date Range:</span>
-                                <input
-                                    type="date"
+                                <DatePicker
                                     value={dateFrom}
-                                    onChange={(e) => setDateFrom(e.target.value)}
+                                    placeholder="From Date"
                                     title="From date"
-                                    className="saas-input !py-2 !px-3 !text-xs w-full sm:!w-40"
+                                    size="sm"
+                                    className="w-full sm:w-40 !py-2"
+                                    onChange={(val) => setDateFrom(val)}
                                 />
                                 <span className="text-xs text-slate-400">to</span>
-                                <input
-                                    type="date"
+                                <DatePicker
                                     value={dateTo}
-                                    onChange={(e) => setDateTo(e.target.value)}
+                                    placeholder="To Date"
                                     title="To date"
-                                    className="saas-input !py-2 !px-3 !text-xs w-full sm:!w-40"
+                                    size="sm"
+                                    className="w-full sm:w-40 !py-2"
+                                    onChange={(val) => setDateTo(val)}
                                 />
                             </div>
 

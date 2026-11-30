@@ -5,6 +5,8 @@ import axios from 'axios';
 import { Users, Pencil, Trash2, Search, Plus, UserSquare, Phone, Mail, History, Receipt, X, DollarSign, TrendingUp, FileText, Printer, AlertTriangle } from 'lucide-react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import Card from '@/Components/SaaS/Card';
 import Button from '@/Components/SaaS/Button';
 import Badge from '@/Components/SaaS/Badge';
@@ -296,15 +298,15 @@ export default function CustomersIndex({ auth, customers = {}, summary, filters 
                             )}
                         </div>
                         <div className="w-full md:w-48">
-                            <select
+                            <Select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value)}
-                                className="saas-input pl-4"
+                                className="w-full"
                             >
                                 <option value="newest">Newest First</option>
                                 <option value="top_spenders">Top Spenders</option>
                                 <option value="most_orders">Most Orders</option>
-                            </select>
+                            </Select>
                         </div>
                         {(search || typeFilter !== 'all' || sortBy !== 'newest') && (
                             <Button
@@ -562,7 +564,7 @@ export default function CustomersIndex({ auth, customers = {}, summary, filters 
                             </div>
                             <div>
                                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Default Credit Terms</label>
-                                <select
+                                <Select
                                     className="saas-input w-full"
                                     value={formData.payment_terms_days}
                                     onChange={(e) => setFormData({...formData, payment_terms_days: e.target.value})}
@@ -572,7 +574,7 @@ export default function CustomersIndex({ auth, customers = {}, summary, filters 
                                     <option value="30">Net 30 Days</option>
                                     <option value="60">Net 60 Days</option>
                                     <option value="90">Net 90 Days</option>
-                                </select>
+                                </Select>
                             </div>
                         </div>
 
@@ -813,20 +815,22 @@ export default function CustomersIndex({ auth, customers = {}, summary, filters 
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
                                         <span className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Start Date</span>
-                                        <input 
-                                            type="date"
-                                            className="w-full text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500"
+                                        <DatePicker
+                                            size="sm"
+                                            className="w-full !py-2"
+                                            placeholder="Start date"
                                             value={statementStartDate}
-                                            onChange={e => setStatementStartDate(e.target.value)}
+                                            onChange={val => setStatementStartDate(val)}
                                         />
                                     </div>
                                     <div>
                                         <span className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">End Date</span>
-                                        <input 
-                                            type="date"
-                                            className="w-full text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500"
+                                        <DatePicker
+                                            size="sm"
+                                            className="w-full !py-2"
+                                            placeholder="End date"
                                             value={statementEndDate}
-                                            onChange={e => setStatementEndDate(e.target.value)}
+                                            onChange={val => setStatementEndDate(val)}
                                         />
                                     </div>
                                 </div>

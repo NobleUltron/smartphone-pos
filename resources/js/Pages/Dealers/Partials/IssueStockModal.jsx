@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useForm, router } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
@@ -309,7 +311,7 @@ export default function IssueStockModal({
                                         </span>
                                     </div>
                                 ) : (
-                                    <select
+                                    <Select
                                         className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                                         value={data.dealer_id}
                                         onChange={(e) => setData('dealer_id', e.target.value)}
@@ -319,7 +321,7 @@ export default function IssueStockModal({
                                         {dealers.map(d => (
                                             <option key={d.id} value={d.id}>{d.name} ({d.phone})</option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 )}
                                 {errors.dealer_id && <p className="text-xs text-rose-500 font-bold">{errors.dealer_id}</p>}
                             </div>
@@ -353,11 +355,12 @@ export default function IssueStockModal({
                                         </button>
                                     </div>
                                 </div>
-                                <input
-                                    type="date"
-                                    className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
-                                    value={data.expected_return_date}
-                                    onChange={(e) => setData('expected_return_date', e.target.value)}
+                                <DatePicker
+                                    size="md"
+                                    className="w-full"
+                                    placeholder="Select return date"
+                                    value={data.expected_return_date || ''}
+                                    onChange={(val) => setData('expected_return_date', val)}
                                 />
                                 {errors.expected_return_date && <p className="text-xs text-rose-500 font-bold">{errors.expected_return_date}</p>}
                             </div>

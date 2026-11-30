@@ -9,6 +9,7 @@ import Card from '@/Components/SaaS/Card';
 import Badge from '@/Components/SaaS/Badge';
 import Button from '@/Components/SaaS/Button';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
 import DataTable from '@/Components/SaaS/DataTable';
 import Pagination from '@/Components/SaaS/Pagination';
 import ReceiptPreviewModal from '@/Components/SaaS/ReceiptPreviewModal';
@@ -257,9 +258,9 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:flex">
                             <div className="lg:w-40">
-                                <select 
-                                    className="saas-input"
-                                    value={paymentMethod} 
+                                <Select
+                                    className="w-full"
+                                    value={paymentMethod}
                                     onChange={(e) => setPaymentMethod(e.target.value)}
                                 >
                                     <option value="all">All Payments</option>
@@ -268,24 +269,24 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                     <option value="Airtel Money">Airtel Money</option>
                                     <option value="Bank Transfer">Bank Transfer</option>
                                     <option value="Layaway">Layaway</option>
-                                </select>
+                                </Select>
                             </div>
                             <div className="lg:w-36">
-                                <select 
-                                    className="saas-input"
-                                    value={paymentStatus} 
+                                <Select
+                                    className="w-full"
+                                    value={paymentStatus}
                                     onChange={(e) => setPaymentStatus(e.target.value)}
                                 >
                                     <option value="all">All Statuses</option>
                                     <option value="Paid">Paid</option>
                                     <option value="Partial">Partial</option>
                                     <option value="Refunded">Refunded</option>
-                                </select>
+                                </Select>
                             </div>
                             <div className="lg:w-40">
-                                <select 
-                                    className="saas-input"
-                                    value={dateFilter} 
+                                <Select
+                                    className="w-full"
+                                    value={dateFilter}
                                     onChange={(e) => setDateFilter(e.target.value)}
                                 >
                                     <option value="all">All Dates</option>
@@ -293,7 +294,7 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                     <option value="yesterday">Yesterday</option>
                                     <option value="this_week">This Week</option>
                                     <option value="this_month">This Month</option>
-                                </select>
+                                </Select>
                             </div>
                         </div>
                         {(search || paymentMethod !== 'all' || paymentStatus !== 'all' || dateFilter !== 'all') && (
@@ -594,7 +595,7 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                 <div className="space-y-4">
                                     <div>
                                         <label className="saas-label">Refund Method</label>
-                                        <select
+                                        <Select
                                             className="saas-input"
                                             value={refundForm.data.refund_method}
                                             onChange={(e) => refundForm.setData('refund_method', e.target.value)}
@@ -603,18 +604,18 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                             <option value="MTN MoMo">MTN MoMo</option>
                                             <option value="Airtel Money">Airtel Money</option>
                                             <option value="Bank Transfer">Bank Transfer</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                     <div>
                                         <label className="saas-label">Inventory Action for Returned Items</label>
-                                        <select 
+                                        <Select 
                                             className="saas-input"
                                             value={refundForm.data.restock_action}
                                             onChange={(e) => refundForm.setData('restock_action', e.target.value)}
                                         >
                                             <option value="restock">Return Items to In-Stock (Resellable)</option>
                                             <option value="defective">Mark Items as Defective (Damaged/Scrap)</option>
-                                        </select>
+                                        </Select>
                                     </div>
 
                                     <div>
@@ -670,7 +671,7 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
 
                                     <div>
                                         <label className="saas-label">Phone Being Returned</label>
-                                        <select
+                                        <Select
                                             className="saas-input"
                                             value={exchangeForm.data.sale_item_id}
                                             onChange={(e) => exchangeForm.setData('sale_item_id', e.target.value)}
@@ -680,25 +681,25 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                                     {it.device_imei?.product?.brand?.name} {it.device_imei?.product?.model_name} (IMEI: {it.device_imei?.imei}) — UGX {Number(it.price).toLocaleString()}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                     </div>
 
                                     <div>
                                         <label className="saas-label">Returned Phone Condition</label>
-                                        <select
+                                        <Select
                                             className="saas-input"
                                             value={exchangeForm.data.return_action}
                                             onChange={(e) => exchangeForm.setData('return_action', e.target.value)}
                                         >
                                             <option value="restock">Return to In-Stock (Resellable)</option>
                                             <option value="defective">Mark as Defective (Damaged / Needs Repair)</option>
-                                        </select>
+                                        </Select>
                                     </div>
 
                                     <div>
                                         <label className="saas-label">Replacement Phone (In Stock) *</label>
                                         {inStockDevices.length > 0 ? (
-                                            <select
+                                            <Select
                                                 className="saas-input"
                                                 value={exchangeForm.data.replacement_imei_id}
                                                 onChange={(e) => {
@@ -717,7 +718,7 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                                         {d.label} (UGX {Number(d.selling_price).toLocaleString()})
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </Select>
                                         ) : (
                                             <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 text-xs font-bold">
                                                 No In-Stock serialized phones available for exchange.
@@ -744,7 +745,7 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                                 <label className="saas-label">
                                                     {priceDiff > 0 ? 'Top-Up Payment Method' : 'Difference Refund Method'}
                                                 </label>
-                                                <select
+                                                <Select
                                                     className="saas-input"
                                                     value={exchangeForm.data.payment_method}
                                                     onChange={(e) => exchangeForm.setData('payment_method', e.target.value)}
@@ -753,7 +754,7 @@ export default function ReceiptsIndex({ auth, sales, summary, filters, settings,
                                                     <option value="MTN MoMo">MTN MoMo</option>
                                                     <option value="Airtel Money">Airtel Money</option>
                                                     <option value="Bank Transfer">Bank Transfer</option>
-                                                </select>
+                                                </Select>
                                             </div>
                                         )}
                                     </div>

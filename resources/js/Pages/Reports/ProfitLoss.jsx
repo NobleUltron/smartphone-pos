@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import {
     Printer,
     FileSpreadsheet,
@@ -118,18 +119,20 @@ export default function ProfitLoss({ pnl, settings = {} }) {
                         <span className="font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
                             <Calendar size={13} /> Custom Range:
                         </span>
-                        <input
-                            type="date"
+                        <DatePicker
                             value={dateFrom}
-                            onChange={(e) => setDateFrom(e.target.value)}
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-xs"
+                            placeholder="From Date"
+                            size="sm"
+                            className="min-w-[130px]"
+                            onChange={(val) => setDateFrom(val)}
                         />
                         <span className="text-slate-400 font-bold">to</span>
-                        <input
-                            type="date"
+                        <DatePicker
                             value={dateTo}
-                            onChange={(e) => setDateTo(e.target.value)}
-                            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-xs"
+                            placeholder="To Date"
+                            size="sm"
+                            className="min-w-[130px]"
+                            onChange={(val) => setDateTo(val)}
                         />
                         <button
                             type="submit"

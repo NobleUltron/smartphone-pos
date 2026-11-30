@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState, useEffect, useRef } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
@@ -675,7 +676,7 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                                         {/* Payment Method Select */}
                                         <div className="space-y-1.5">
                                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Payment Method *</label>
-                                            <select
+                                            <Select
                                                 className="w-full bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 focus:border-rose-500 focus:ring-rose-500 rounded-xl px-3.5 py-2.5 text-sm font-semibold shadow-sm"
                                                 value={data.payment_method}
                                                 onChange={e => setData('payment_method', e.target.value)}
@@ -685,7 +686,7 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                                                 <option value="MTN MoMo">MTN Mobile Money</option>
                                                 <option value="Airtel Money">Airtel Money</option>
                                                 <option value="Bank Transfer">Bank Transfer</option>
-                                            </select>
+                                            </Select>
                                         </div>
 
                                         {/* Live Balance Preview Banner */}

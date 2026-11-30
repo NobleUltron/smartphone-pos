@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState, useRef, useCallback } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm, router } from '@inertiajs/react';
@@ -106,7 +108,7 @@ export default function Issue({ dealers }) {
                                     <div className="w-6 h-6 rounded-md bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><User size={14}/></div>
                                     1. Select Dealer
                                 </label>
-                                <select
+                                <Select
                                     className="w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500"
                                     value={data.dealer_id}
                                     onChange={e => setData('dealer_id', e.target.value)}
@@ -116,7 +118,7 @@ export default function Issue({ dealers }) {
                                     {dealers.map(dealer => (
                                         <option key={dealer.id} value={dealer.id}>{dealer.name} ({dealer.phone})</option>
                                     ))}
-                                </select>
+                                </Select>
                                 {errors.dealer_id && <p className="text-rose-500 text-xs mt-1">{errors.dealer_id}</p>}
                             </div>
 
@@ -229,11 +231,12 @@ export default function Issue({ dealers }) {
                                 
                                 <div className={data.type === 'bulk' ? '' : 'col-span-2'}>
                                     <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Expected Return Date</label>
-                                    <input
-                                        type="date"
-                                        className="w-full rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500"
-                                        value={data.expected_return_date}
-                                        onChange={e => setData('expected_return_date', e.target.value)}
+                                    <DatePicker
+                                        size="md"
+                                        className="w-full"
+                                        placeholder="Select return date"
+                                        value={data.expected_return_date || ''}
+                                        onChange={val => setData('expected_return_date', val)}
                                     />
                                     {errors.expected_return_date && <p className="text-rose-500 text-xs mt-1">{errors.expected_return_date}</p>}
                                 </div>

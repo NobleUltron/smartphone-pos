@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState, useMemo, useEffect } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm, router } from '@inertiajs/react';
@@ -827,7 +829,7 @@ export default function Show({
 
                                     <div>
                                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Payment Method</label>
-                                        <select
+                                        <Select
                                             className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 shadow-sm transition-all"
                                             value={data.payment_method}
                                             onChange={e => setData('payment_method', e.target.value)}
@@ -837,7 +839,7 @@ export default function Show({
                                             <option value="MTN MoMo">MTN MoMo</option>
                                             <option value="Airtel Money">Airtel Money</option>
                                             <option value="Bank Transfer">Bank Transfer</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                     
                                     <div className="grid grid-cols-2 gap-3">
@@ -1063,7 +1065,7 @@ export default function Show({
                                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                                     <div>
                                                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Condition</label>
-                                                        <select
+                                                        <Select
                                                             className="w-full rounded-xl border-slate-300 dark:border-slate-700 dark:bg-slate-900 text-sm focus:border-indigo-500 focus:ring-indigo-500"
                                                             value={editData.condition}
                                                             onChange={e => setEditData('condition', e.target.value)}
@@ -1072,7 +1074,7 @@ export default function Show({
                                                             <option value="Refurbished">Refurbished</option>
                                                             <option value="Used Grade A">Used Grade A</option>
                                                             <option value="Used Grade B">Used Grade B</option>
-                                                        </select>
+                                                        </Select>
                                                     </div>
                                                     <div>
                                                         <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Storage</label>
@@ -1115,11 +1117,12 @@ export default function Show({
                                         
                                         <div>
                                             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">Expected Return Date</label>
-                                            <input
-                                                type="date"
-                                                className="w-full rounded-xl border-slate-300 dark:border-slate-700 dark:bg-slate-900 focus:border-indigo-500 focus:ring-indigo-500"
-                                                value={editData.expected_return_date}
-                                                onChange={e => setEditData('expected_return_date', e.target.value)}
+                                            <DatePicker
+                                                size="md"
+                                                className="w-full"
+                                                placeholder="Select return date"
+                                                value={editData.expected_return_date || ''}
+                                                onChange={val => setEditData('expected_return_date', val)}
                                             />
                                             {editErrors.expected_return_date && <p className="text-rose-500 text-xs mt-1">{editErrors.expected_return_date}</p>}
                                         </div>
@@ -1291,7 +1294,7 @@ export default function Show({
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                                     Payout Payment Method *
                                 </label>
-                                <select
+                                <Select
                                     className="w-full rounded-xl border-slate-300 dark:border-slate-700 dark:bg-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500 font-semibold"
                                     value={settleData.payment_method}
                                     onChange={e => setSettleData('payment_method', e.target.value)}
@@ -1301,7 +1304,7 @@ export default function Show({
                                     <option value="MTN MoMo">MTN Mobile Money</option>
                                     <option value="Airtel Money">Airtel Money</option>
                                     <option value="Bank Transfer">Bank Transfer</option>
-                                </select>
+                                </Select>
                                 {settleErrors.payment_method && <p className="text-rose-500 text-xs mt-1">{settleErrors.payment_method}</p>}
                             </div>
 
@@ -1449,20 +1452,22 @@ export default function Show({
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
                                     <span className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Start Date</span>
-                                    <input 
-                                        type="date"
-                                        className="w-full text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500"
+                                    <DatePicker
+                                        size="sm"
+                                        className="w-full !py-2"
+                                        placeholder="Start date"
                                         value={statementStartDate}
-                                        onChange={e => setStatementStartDate(e.target.value)}
+                                        onChange={val => setStatementStartDate(val)}
                                     />
                                 </div>
                                 <div>
                                     <span className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">End Date</span>
-                                    <input 
-                                        type="date"
-                                        className="w-full text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-indigo-500"
+                                    <DatePicker
+                                        size="sm"
+                                        className="w-full !py-2"
+                                        placeholder="End date"
                                         value={statementEndDate}
-                                        onChange={e => setStatementEndDate(e.target.value)}
+                                        onChange={val => setStatementEndDate(val)}
                                     />
                                 </div>
                             </div>

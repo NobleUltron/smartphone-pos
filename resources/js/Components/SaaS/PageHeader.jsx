@@ -2,7 +2,7 @@ import React from 'react';
 import { ChevronRight, Sparkles } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 
-export default function PageHeader({ title, breadcrumbs = [], actions = null }) {
+export default function PageHeader({ title, subtitle = null, breadcrumbs = [], actions = null }) {
     return (
         <div className="mb-8 p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xl relative z-20 animate-slide-up border border-slate-700/60">
             {/* Background Glow & Sparkle Effects (clipped inside inner wrapper so action dropdowns never clip) */}
@@ -32,6 +32,9 @@ export default function PageHeader({ title, breadcrumbs = [], actions = null }) 
                     </nav>
                 )}
                 <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">{title}</h1>
+                {subtitle && (
+                    <p className="mt-1 text-xs sm:text-sm text-slate-300/90 font-medium leading-snug">{subtitle}</p>
+                )}
             </div>
             {actions && (
                 <div className="flex flex-wrap items-center gap-2 relative z-10 min-w-0 md:justify-end">

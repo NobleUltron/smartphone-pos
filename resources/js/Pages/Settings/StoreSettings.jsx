@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState, useEffect } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { 
@@ -526,7 +527,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
 
                                         <div className="space-y-2">
                                             {windowsPrinters.length > 0 ? (
-                                                <select
+                                                <Select
                                                     className="saas-input"
                                                     value={data.qz_printer_name}
                                                     onChange={e => setData('qz_printer_name', e.target.value)}
@@ -534,7 +535,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
                                                     {windowsPrinters.map(p => (
                                                         <option key={p} value={p}>{p}</option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             ) : (
                                                 <input
                                                     type="text"
@@ -589,7 +590,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
 
                                         <div className="space-y-2">
                                             {qzPrinters.length > 0 ? (
-                                                <select
+                                                <Select
                                                     className="saas-input"
                                                     value={data.qz_printer_name}
                                                     onChange={e => setData('qz_printer_name', e.target.value)}
@@ -597,7 +598,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
                                                     {qzPrinters.map(p => (
                                                         <option key={p} value={p}>{p}</option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             ) : (
                                                 <input
                                                     type="text"

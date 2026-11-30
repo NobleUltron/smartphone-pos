@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm, Link, router } from '@inertiajs/react';
@@ -791,7 +792,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                             <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                 Refund Received Into Wallet *
                                             </label>
-                                            <select
+                                            <Select
                                                 className="saas-input w-full font-medium"
                                                 value={cancelForm.data.payment_account_id}
                                                 onChange={e => cancelForm.setData('payment_account_id', e.target.value)}
@@ -803,7 +804,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                                         {account.name} ({account.provider || account.type}) — Bal: UGX {Number(account.current_balance || 0).toLocaleString()}
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </Select>
                                         </div>
                                     )}
                                 </>
@@ -918,7 +919,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Deposit Into Business Wallet *
                                 </label>
-                                <select
+                                <Select
                                     className="saas-input w-full font-medium"
                                     value={creditRefundForm.data.payment_account_id}
                                     onChange={e => creditRefundForm.setData('payment_account_id', e.target.value)}
@@ -930,7 +931,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                             {account.name} ({account.provider || account.type}) — Bal: UGX {Number(account.current_balance || 0).toLocaleString()}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
 
                             <div>
@@ -1092,7 +1093,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                         </label>
                                         {paymentAccounts && paymentAccounts.length > 0 ? (
                                             <>
-                                                <select 
+                                                <Select 
                                                     className="saas-input w-full font-medium"
                                                     value={paymentForm.data.payment_account_id}
                                                     onChange={e => {
@@ -1110,7 +1111,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                                             {account.name} ({account.provider || account.type}) — Bal: UGX {Number(account.current_balance || 0).toLocaleString()}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                                 {paymentAccounts.find(a => String(a.id) === String(paymentForm.data.payment_account_id)) && (
                                                     <p className="text-[11px] text-slate-500 mt-1 font-medium">
                                                         Available funds in selected account: <span className="font-bold text-emerald-700">UGX {Number(paymentAccounts.find(a => String(a.id) === String(paymentForm.data.payment_account_id)).current_balance || 0).toLocaleString()}</span>
@@ -1118,7 +1119,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                                 )}
                                             </>
                                         ) : (
-                                            <select 
+                                            <Select 
                                                 className="saas-input w-full"
                                                 value={paymentForm.data.payment_method}
                                                 onChange={e => paymentForm.setData('payment_method', e.target.value)}
@@ -1126,7 +1127,7 @@ export default function SuppliersShow({ auth, supplier, paymentAccounts = [] }) 
                                                 <option value="Cash">Cash (Cash Register / Drawer)</option>
                                                 <option value="Mobile Money">Mobile Money</option>
                                                 <option value="Bank Transfer">Bank Transfer</option>
-                                            </select>
+                                            </Select>
                                         )}
                                     </div>
                                 )}

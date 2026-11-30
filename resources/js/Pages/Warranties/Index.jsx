@@ -8,6 +8,7 @@ import Card from '@/Components/SaaS/Card';
 import Badge from '@/Components/SaaS/Badge';
 import Button from '@/Components/SaaS/Button';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
 import DataTable from '@/Components/SaaS/DataTable';
 import Pagination from '@/Components/SaaS/Pagination';
 import Modal from '@/Components/Modal';
@@ -355,10 +356,10 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                             />
                         </div>
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                            <select
+                            <Select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                className="saas-input sm:w-48"
+                                className="w-full sm:w-48"
                             >
                                 <option value="all">All Statuses</option>
                                 <option value="active">Active (Open)</option>
@@ -368,7 +369,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                 <option value="In Repair">In Repair</option>
                                 <option value="Completed">Completed</option>
                                 <option value="Rejected">Rejected</option>
-                            </select>
+                            </Select>
                             {(claimSearchQuery || statusFilter !== 'all') && (
                                 <Button variant="secondary" onClick={() => { setClaimSearchQuery(''); setStatusFilter('all'); }}>
                                     Clear
@@ -518,7 +519,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
 
                                 <div>
                                     <label className="saas-label">Claim Action Type</label>
-                                    <select 
+                                    <Select 
                                         className="saas-input"
                                         value={claimForm.data.claim_type}
                                         onChange={(e) => claimForm.setData('claim_type', e.target.value)}
@@ -526,14 +527,14 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                         <option value="Repair">Repair (Fix device defect under warranty)</option>
                                         <option value="Replacement">Replacement (Swap for new IMEI)</option>
                                         <option value="Refund">Refund (Process return & store refund)</option>
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 {claimForm.data.claim_type === 'Replacement' && (
                                     <div className="bg-indigo-50/50 dark:bg-indigo-950/30 p-4 rounded-xl border border-indigo-100 dark:border-indigo-800 space-y-4">
                                         <div>
                                             <label className="saas-label text-indigo-900 dark:text-indigo-300">Select New Replacement Device (Optional)</label>
-                                            <select 
+                                            <Select 
                                                 className="saas-input border-indigo-200 dark:border-indigo-700 focus:ring-indigo-500/20 focus:border-indigo-500"
                                                 value={claimForm.data.replacement_imei_id}
                                                 onChange={(e) => claimForm.setData('replacement_imei_id', e.target.value)}
@@ -544,7 +545,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                                         {d.product?.brand?.name} {d.product?.model_name} ({d.storage_capacity || ''} {d.color || ''}) - UGX {Number(d.selling_price).toLocaleString()}
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </Select>
                                         </div>
 
                                         {claimForm.data.replacement_imei_id && (() => {
@@ -579,7 +580,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 block">
                                                                 {difference > 0 ? 'Collect Upgrade Fee Via' : 'Issue Refund Via'}
                                                             </label>
-                                                            <select 
+                                                            <Select 
                                                                 className="saas-input py-1.5 text-sm"
                                                                 value={claimForm.data.payment_method}
                                                                 onChange={(e) => claimForm.setData('payment_method', e.target.value)}
@@ -588,7 +589,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                                                 <option value="MTN MoMo">MTN MoMo</option>
                                                                 <option value="Airtel Money">Airtel Money</option>
                                                                 <option value="Bank Transfer">Bank Transfer</option>
-                                                            </select>
+                                                            </Select>
                                                         </div>
                                                     )}
                                                 </div>
@@ -599,7 +600,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
 
                                 <div>
                                     <label className="saas-label">Returned Device Inventory Status</label>
-                                    <select 
+                                    <Select 
                                         className="saas-input"
                                         value={claimForm.data.device_disposition}
                                         onChange={(e) => claimForm.setData('device_disposition', e.target.value)}
@@ -607,7 +608,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                         <option value="defective">Mark Defective / Damaged (Scrap stock)</option>
                                         <option value="restock">Return to In-Stock Inventory (Repaired / Resellable)</option>
                                         <option value="keep_sold">Keep Registered to Customer (In Repair)</option>
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 <div>
@@ -655,7 +656,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                             <form id="updateForm" onSubmit={handleUpdateSubmit} className="space-y-4">
                                 <div>
                                     <label className="saas-label">Claim Status</label>
-                                    <select 
+                                    <Select 
                                         className="saas-input"
                                         value={updateForm.data.status}
                                         onChange={(e) => updateForm.setData('status', e.target.value)}
@@ -665,12 +666,12 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                         <option value="In Repair">In Repair</option>
                                         <option value="Completed">Completed / Resolved</option>
                                         <option value="Rejected">Rejected</option>
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 <div>
                                     <label className="saas-label">Device Disposition & Inventory Action</label>
-                                    <select 
+                                    <Select 
                                         className="saas-input"
                                         value={updateForm.data.device_action}
                                         onChange={(e) => updateForm.setData('device_action', e.target.value)}
@@ -680,14 +681,14 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                         <option value="restock">Restock Repaired Device back to In-Stock Inventory</option>
                                         <option value="issue_replacement">Assign & Issue Replacement Phone Now</option>
                                         <option value="mark_defective">Mark Device as Defective / Scrap</option>
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 {updateForm.data.device_action === 'issue_replacement' && (
                                     <div className="bg-indigo-50/50 dark:bg-indigo-950/30 p-4 rounded-xl border border-indigo-100 dark:border-indigo-800 space-y-4">
                                         <div>
                                             <label className="saas-label text-indigo-900 dark:text-indigo-300">Select Replacement Phone from In-Stock</label>
-                                            <select 
+                                            <Select 
                                                 className="saas-input border-indigo-200 dark:border-indigo-700 focus:ring-indigo-500/20 focus:border-indigo-500"
                                                 value={updateForm.data.replacement_imei_id}
                                                 onChange={(e) => updateForm.setData('replacement_imei_id', e.target.value)}
@@ -699,7 +700,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                                         {d.product?.brand?.name} {d.product?.model_name} ({d.storage_capacity || ''} {d.color || ''}) - UGX {Number(d.selling_price).toLocaleString()}
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </Select>
                                         </div>
 
                                         {updateForm.data.replacement_imei_id && (() => {
@@ -734,7 +735,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1 block">
                                                                 {difference > 0 ? 'Collect Upgrade Fee Via' : 'Issue Refund Via'}
                                                             </label>
-                                                            <select 
+                                                            <Select 
                                                                 className="saas-input py-1.5 text-sm"
                                                                 value={updateForm.data.payment_method}
                                                                 onChange={(e) => updateForm.setData('payment_method', e.target.value)}
@@ -743,7 +744,7 @@ export default function WarrantiesIndex({ auth, claims = {}, inStockDevices = []
                                                                 <option value="MTN MoMo">MTN MoMo</option>
                                                                 <option value="Airtel Money">Airtel Money</option>
                                                                 <option value="Bank Transfer">Bank Transfer</option>
-                                                            </select>
+                                                            </Select>
                                                         </div>
                                                     )}
                                                 </div>

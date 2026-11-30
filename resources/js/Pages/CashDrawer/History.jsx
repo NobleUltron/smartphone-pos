@@ -3,6 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { Wallet, User, ArrowLeft, History as HistoryIcon, FileDown } from 'lucide-react';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
 import Card from '@/Components/SaaS/Card';
 import Badge from '@/Components/SaaS/Badge';
 import DataTable from '@/Components/SaaS/DataTable';
@@ -83,16 +84,17 @@ export default function History({ auth, drawers, cashiers = [], isManager = fals
 
                     {isManager && cashiers.length > 0 && (
                         <div className="sm:w-56">
-                            <select
+                            <Select
                                 value={userFilter}
                                 onChange={(e) => setUserFilter(e.target.value)}
-                                className="saas-input !py-2 !text-xs w-full"
+                                size="sm"
+                                className="w-full"
                             >
                                 <option value="">All Staff</option>
                                 {cashiers.map(c => (
                                     <option key={c.id} value={c.id}>{c.name}</option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                     )}
                 </div>

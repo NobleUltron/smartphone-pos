@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import toast from 'react-hot-toast';
 import {
     Printer,
@@ -134,12 +135,13 @@ export default function DailyZReport({ report, settings = {} }) {
                         </button>
                     </div>
 
-                    <input
-                        type="date"
+                    <DatePicker
                         value={report?.date || todayStr}
                         max={todayStr}
-                        onChange={(e) => handleDateChange(e.target.value)}
-                        className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 shadow-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                        size="sm"
+                        align="right"
+                        className="!rounded-full !px-3.5 !py-1.5 font-bold"
+                        onChange={(val) => val && handleDateChange(val)}
                     />
                 </div>
 

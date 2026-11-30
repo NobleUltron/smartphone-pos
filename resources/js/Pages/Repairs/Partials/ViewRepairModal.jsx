@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState, useEffect } from 'react';
 import { useForm, router, usePage } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
@@ -433,7 +434,7 @@ Thank you.`;
 
                             {!isReadOnly && data.status !== 'Completed' && (
                                 <div className="flex gap-2 items-center mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-                                    <select
+                                    <Select
                                         value={selectedProduct}
                                         onChange={(e) => setSelectedProduct(e.target.value)}
                                         className="flex-1 min-w-0 truncate border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white focus:border-rose-500 focus:ring-rose-500 rounded-lg shadow-sm text-sm py-2"
@@ -444,7 +445,7 @@ Thank you.`;
                                                 {product.name} - UGX {Number(product.price).toLocaleString()} {product.stock < 1 ? '(Out of Stock)' : `(${product.stock} left)`}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                     <input
                                         type="number"
                                         min="1"
@@ -473,7 +474,7 @@ Thank you.`;
                                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                                     <User size={14} className="text-orange-500" /> Assigned Technician
                                 </label>
-                                <select
+                                <Select
                                     value={data.technician_id}
                                     onChange={e => setData('technician_id', e.target.value)}
                                     disabled={isReadOnly}
@@ -483,13 +484,13 @@ Thank you.`;
                                     {technicians.map(t => (
                                         <option key={t.id} value={t.id}>{t.name}</option>
                                     ))}
-                                </select>
+                                </Select>
                                 {errors.technician_id && <span className="text-red-500 text-xs font-medium">{errors.technician_id}</span>}
                             </div>
 
                             <div className="space-y-1.5">
                                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Ticket Status</label>
-                                <select
+                                <Select
                                     value={data.status}
                                     onChange={(e) => setData('status', e.target.value)}
                                     disabled={isReadOnly}
@@ -500,7 +501,7 @@ Thank you.`;
                                     <option value="Completed">Completed</option>
                                     <option value="Delivered">Delivered</option>
                                     <option value="Cancelled">Cancelled</option>
-                                </select>
+                                </Select>
                                 {errors.status && <p className="text-xs text-red-500">{errors.status}</p>}
                             </div>
 
@@ -509,7 +510,7 @@ Thank you.`;
                                     {auth.user.role?.toLowerCase() !== 'technician' ? (
                                         <>
                                             <label className="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">Final Payment Method (For UGX {balanceDue.toLocaleString()})</label>
-                                            <select
+                                            <Select
                                                 value={data.payment_method}
                                                 onChange={(e) => setData('payment_method', e.target.value)}
                                                 className="w-full border-emerald-300 dark:border-emerald-700 dark:bg-slate-800 dark:text-white focus:border-emerald-500 focus:ring-emerald-500 rounded-lg shadow-sm text-sm font-semibold py-2"
@@ -519,7 +520,7 @@ Thank you.`;
                                                 <option value="MTN MoMo">MTN MoMo</option>
                                                 <option value="Airtel Money">Airtel Money</option>
                                                 <option value="Layaway">Layaway</option>
-                                            </select>
+                                            </Select>
                                             {errors.payment_method && <p className="text-xs text-red-500">{errors.payment_method}</p>}
                                             <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">
                                                 Marking this as Delivered will automatically collect the balance and complete the Sale.
@@ -625,7 +626,7 @@ Thank you.`;
                                         </div>
                                         <div className="space-y-1.5">
                                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Payment Method</label>
-                                            <select 
+                                            <Select 
                                                 name="payment_method"
                                                 required
                                                 className="w-full border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white focus:border-rose-500 focus:ring-rose-500 rounded-xl px-3 py-2 text-sm font-semibold shadow-sm"
@@ -634,7 +635,7 @@ Thank you.`;
                                                 <option value="Bank Transfer">Bank Transfer</option>
                                                 <option value="MTN MoMo">MTN MoMo</option>
                                                 <option value="Airtel Money">Airtel Money</option>
-                                            </select>
+                                            </Select>
                                         </div>
 
                                         <Button type="submit" variant="primary" className="w-full justify-center bg-emerald-600 hover:bg-emerald-700 text-white">

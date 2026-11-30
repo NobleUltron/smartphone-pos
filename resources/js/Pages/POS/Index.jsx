@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import toast from 'react-hot-toast';
 import { Head, Link, usePage } from '@inertiajs/react';
@@ -592,7 +593,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                         onChange={(e) => setCustomerSearch(e.target.value)}
                                     />
                                 </div>
-                                <select 
+                                <Select 
                                     className="saas-input pl-4 font-semibold text-slate-700 dark:text-slate-200" 
                                     value={customerId} 
                                     onChange={(e) => setCustomerId(e.target.value)}
@@ -601,7 +602,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                     {filteredCustomers.map(c => (
                                         <option key={c.id} value={c.id}>{c.name} ({c.phone})</option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
 
                             {!customerId && (
@@ -631,13 +632,13 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
 
                             <div>
                                 <label className="saas-label">Payment Method</label>
-                                <select className="saas-input pl-4" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
+                                <Select className="saas-input pl-4" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
                                     <option>Cash</option>
                                     <option>MTN MoMo</option>
                                     <option>Airtel Money</option>
                                     <option>Bank Transfer</option>
                                     <option>Layaway</option>
-                                </select>
+                                </Select>
                             </div>
 
                             {paymentMethod === 'Cash' && (
@@ -690,7 +691,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                 <div className="animate-fade-in border-t border-slate-100 dark:border-slate-700 pt-4 mt-4 space-y-3">
                                     <div>
                                         <label className="saas-label text-indigo-600 dark:text-indigo-400">Deposit Payment Method</label>
-                                        <select
+                                        <Select
                                             className="saas-input pl-4"
                                             value={depositPaymentMethod}
                                             onChange={(e) => setDepositPaymentMethod(e.target.value)}
@@ -699,7 +700,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                             <option>MTN MoMo</option>
                                             <option>Airtel Money</option>
                                             <option>Bank Transfer</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                     <label className="saas-label text-indigo-600 dark:text-indigo-400">Initial Deposit (Amount Paid)</label>
                                     <div className="relative">
@@ -938,7 +939,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <div>
                                             <label className="saas-label">Overall Grade *</label>
-                                            <select 
+                                            <Select 
                                                 className="saas-input" 
                                                 value={tradeInForm.condition}
                                                 onChange={e => setTradeInForm({...tradeInForm, condition: e.target.value})}
@@ -948,7 +949,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                                 <option value="Used Grade C">Used Grade C (Fair)</option>
                                                 <option value="Refurbished">Refurbished</option>
                                                 <option value="Brand New">Brand New</option>
-                                            </select>
+                                            </Select>
                                         </div>
                                         <div>
                                             <label className="saas-label">Storage Capacity</label>
@@ -1007,7 +1008,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                         </div>
                                         <div>
                                             <label className="saas-label">Screen Condition</label>
-                                            <select
+                                            <Select
                                                 className="saas-input"
                                                 value={tradeInForm.screen_grade}
                                                 onChange={e => setTradeInForm({...tradeInForm, screen_grade: e.target.value})}
@@ -1015,11 +1016,11 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                                 <option value="Flawless">Flawless (No scratches)</option>
                                                 <option value="Minor Scratches">Minor Scratches</option>
                                                 <option value="Cracked / Damaged">Cracked / Needs Screen</option>
-                                            </select>
+                                            </Select>
                                         </div>
                                         <div>
                                             <label className="saas-label">Body / Frame Grade</label>
-                                            <select
+                                            <Select
                                                 className="saas-input"
                                                 value={tradeInForm.body_grade}
                                                 onChange={e => setTradeInForm({...tradeInForm, body_grade: e.target.value})}
@@ -1027,7 +1028,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                                 <option value="Clean">Clean / Like New</option>
                                                 <option value="Light Wear">Light Wear</option>
                                                 <option value="Dents / Scuffs">Dents / Heavy Scuffs</option>
-                                            </select>
+                                            </Select>
                                         </div>
                                     </div>
 
@@ -1071,7 +1072,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
                                             <label className="saas-label">ID Document Type</label>
-                                            <select
+                                            <Select
                                                 className="saas-input"
                                                 value={tradeInForm.seller_id_type}
                                                 onChange={e => setTradeInForm({...tradeInForm, seller_id_type: e.target.value})}
@@ -1080,7 +1081,7 @@ export default function POSIndex({ auth, customers = [], hasActiveDrawer }) {
                                                 <option value="Passport">Passport</option>
                                                 <option value="Driving Permit">Driving Permit</option>
                                                 <option value="Other ID">Other Official ID</option>
-                                            </select>
+                                            </Select>
                                         </div>
                                         <div>
                                             <label className="saas-label">ID / NIN Number (Recommended)</label>

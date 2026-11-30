@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState } from 'react';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -830,27 +832,29 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                                 />
                             </div>
 
-                            <select
+                            <Select
                                 value={selectedAccountId}
                                 onChange={e => {
                                     setSelectedAccountId(e.target.value);
                                     handleFilter({ account_id: e.target.value });
                                 }}
-                                className="text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-indigo-500 py-1.5"
+                                size="sm"
+                                className="min-w-[140px]"
                             >
                                 <option value="all">All Accounts</option>
                                 {accounts.map(acc => (
                                     <option key={acc.id} value={acc.id}>{acc.name}</option>
                                 ))}
-                            </select>
+                            </Select>
 
-                            <select
+                            <Select
                                 value={selectedType}
                                 onChange={e => {
                                     setSelectedType(e.target.value);
                                     handleFilter({ type: e.target.value });
                                 }}
-                                className="text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-indigo-500 py-1.5"
+                                size="sm"
+                                className="min-w-[125px]"
                             >
                                 <option value="all">All Types</option>
                                 <option value="inflow">Inflows (+)</option>
@@ -858,42 +862,45 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                                 <option value="transfer_in">Transfers In</option>
                                 <option value="transfer_out">Transfers Out</option>
                                 <option value="adjustment">Adjustments</option>
-                            </select>
+                            </Select>
 
-                            <select
+                            <Select
                                 value={selectedCategory}
                                 onChange={e => {
                                     setSelectedCategory(e.target.value);
                                     handleFilter({ category: e.target.value });
                                 }}
-                                className="text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-indigo-500 py-1.5"
+                                size="sm"
+                                className="min-w-[140px]"
                             >
                                 <option value="all">All Categories</option>
                                 {categories.map(cat => (
                                     <option key={cat} value={cat}>{cat}</option>
                                 ))}
-                            </select>
+                            </Select>
 
-                            <input
-                                type="date"
+                            <DatePicker
                                 value={dateFrom}
-                                onChange={e => {
-                                    setDateFrom(e.target.value);
-                                    handleFilter({ date_from: e.target.value });
-                                }}
-                                className="text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-indigo-500 py-1.5"
+                                placeholder="From Date"
                                 title="From Date"
+                                size="sm"
+                                className="min-w-[132px]"
+                                onChange={val => {
+                                    setDateFrom(val);
+                                    handleFilter({ date_from: val });
+                                }}
                             />
 
-                            <input
-                                type="date"
+                            <DatePicker
                                 value={dateTo}
-                                onChange={e => {
-                                    setDateTo(e.target.value);
-                                    handleFilter({ date_to: e.target.value });
-                                }}
-                                className="text-xs rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-indigo-500 py-1.5"
+                                placeholder="To Date"
                                 title="To Date"
+                                size="sm"
+                                className="min-w-[132px]"
+                                onChange={val => {
+                                    setDateTo(val);
+                                    handleFilter({ date_to: val });
+                                }}
                             />
 
                             <button
@@ -1087,7 +1094,7 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Account Type *
                                 </label>
-                                <select
+                                <Select
                                     className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                                     value={createForm.data.type}
                                     onChange={e => createForm.setData('type', e.target.value)}
@@ -1096,7 +1103,7 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                                     <option value="bank">Bank Account</option>
                                     <option value="cash">Cash Register / Safe</option>
                                     <option value="other">Other Wallet</option>
-                                </select>
+                                </Select>
                             </div>
 
                             <div className="space-y-1.5">
@@ -1328,7 +1335,7 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 From Source Account (Debit) *
                             </label>
-                            <select
+                            <Select
                                 className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                                 value={transferForm.data.from_account_id}
                                 onChange={e => {
@@ -1343,7 +1350,7 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                                         {acc.name} (Balance: UGX {Number(acc.current_balance).toLocaleString()})
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                             {transferForm.errors.from_account_id && <p className="text-xs text-rose-500 font-bold">{transferForm.errors.from_account_id}</p>}
                         </div>
 
@@ -1372,7 +1379,7 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 To Destination Account (Credit) *
                             </label>
-                            <select
+                            <Select
                                 className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                                 value={transferForm.data.to_account_id}
                                 onChange={e => transferForm.setData('to_account_id', e.target.value)}
@@ -1383,7 +1390,7 @@ export default function AccountsIndex({ accounts = [], categories = [], metrics,
                                         {acc.name} (Balance: UGX {Number(acc.current_balance).toLocaleString()})
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                             {transferForm.errors.to_account_id && <p className="text-xs text-rose-500 font-bold">{transferForm.errors.to_account_id}</p>}
                         </div>
 

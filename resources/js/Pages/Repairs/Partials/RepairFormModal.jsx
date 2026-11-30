@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState } from 'react';
 import { useForm, usePage } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
@@ -139,7 +140,7 @@ export default function RepairFormModal({ isOpen, onClose, products, customers =
                             <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
                                 <div className="space-y-1.5">
                                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Select Customer (Optional)</label>
-                                    <select 
+                                    <Select 
                                         className="w-full text-sm py-2.5 px-3.5 font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm transition-all"
                                         value={data.customer_id}
                                         onChange={(e) => {
@@ -159,7 +160,7 @@ export default function RepairFormModal({ isOpen, onClose, products, customers =
                                         {customers.map(c => (
                                             <option key={c.id} value={c.id}>{c.name} ({c.phone})</option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 <div className="space-y-1.5">
@@ -360,7 +361,7 @@ export default function RepairFormModal({ isOpen, onClose, products, customers =
 
                                 {/* Add Part Selector */}
                                 <div className="pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex gap-2 items-center">
-                                    <select
+                                    <Select
                                         value={selectedProduct}
                                         onChange={(e) => setSelectedProduct(e.target.value)}
                                         className="flex-1 min-w-0 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-rose-500 focus:ring-rose-500 rounded-lg text-sm shadow-sm py-2 truncate"
@@ -371,7 +372,7 @@ export default function RepairFormModal({ isOpen, onClose, products, customers =
                                                 {product.name} (Stock: {product.stock}) - UGX {Number(product.price).toLocaleString()}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                     <input
                                         type="number"
                                         min="1"
@@ -398,7 +399,7 @@ export default function RepairFormModal({ isOpen, onClose, products, customers =
                                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                                         <User size={14} className="text-orange-500" /> Assign Technician
                                     </label>
-                                    <select
+                                    <Select
                                         value={data.technician_id}
                                         onChange={e => setData('technician_id', e.target.value)}
                                         className="w-full text-sm py-2.5 px-3.5 font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-indigo-500 rounded-xl shadow-sm transition-all"
@@ -407,7 +408,7 @@ export default function RepairFormModal({ isOpen, onClose, products, customers =
                                         {technicians.map(t => (
                                             <option key={t.id} value={t.id}>{t.name}</option>
                                         ))}
-                                    </select>
+                                    </Select>
                                     {errors.technician_id && <p className="text-xs text-red-500 mt-1">{errors.technician_id}</p>}
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

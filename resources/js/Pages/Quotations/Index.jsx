@@ -3,6 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
 import Card from '@/Components/SaaS/Card';
 import Button from '@/Components/SaaS/Button';
 import DataTable from '@/Components/SaaS/DataTable';
@@ -201,10 +202,10 @@ export default function QuotationsIndex({ quotations, filters, metrics }) {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <select
+                            <Select
                                 value={status}
                                 onChange={e => setStatus(e.target.value)}
-                                className="saas-input sm:w-48"
+                                className="w-full sm:w-48"
                             >
                                 <option value="all">All Statuses</option>
                                 <option value="Draft">Draft</option>
@@ -212,7 +213,7 @@ export default function QuotationsIndex({ quotations, filters, metrics }) {
                                 <option value="Approved">Approved</option>
                                 <option value="Converted">Converted to Invoice</option>
                                 <option value="Rejected">Rejected</option>
-                            </select>
+                            </Select>
                             {(search || status !== 'all') && (
                                 <Button variant="secondary" onClick={() => { setSearch(''); setStatus('all'); }}>
                                     Clear

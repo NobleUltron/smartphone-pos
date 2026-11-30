@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState } from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -161,7 +163,7 @@ export default function InvoicesCreate({ customers, products, nextNumber, defaul
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Select Corporate Client *
                                 </label>
-                                <select
+                                <Select
                                     value={isNewCustomer ? 'new' : data.customer_id}
                                     onChange={handleCustomerChange}
                                     className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
@@ -173,7 +175,7 @@ export default function InvoicesCreate({ customers, products, nextNumber, defaul
                                         </option>
                                     ))}
                                     <option value="new">+ Quick Add New Corporate Client</option>
-                                </select>
+                                </Select>
                             </div>
 
                             <div className="space-y-1.5">
@@ -233,7 +235,7 @@ export default function InvoicesCreate({ customers, products, nextNumber, defaul
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Payment Terms
                                 </label>
-                                <select
+                                <Select
                                     value={data.payment_terms}
                                     onChange={handleTermsChange}
                                     className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
@@ -242,19 +244,19 @@ export default function InvoicesCreate({ customers, products, nextNumber, defaul
                                     <option value="Net 15">Net 15 Days</option>
                                     <option value="Net 60">Net 60 Days</option>
                                     <option value="Immediate">Due on Delivery</option>
-                                </select>
+                                </Select>
                             </div>
 
                             <div className="space-y-1.5">
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Invoice Date *
                                 </label>
-                                <input
-                                    type="date"
+                                <DatePicker
+                                    size="sm"
+                                    className="w-full !py-2"
+                                    placeholder="Select invoice date"
                                     value={data.issue_date}
-                                    onChange={e => setData('issue_date', e.target.value)}
-                                    className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                                    required
+                                    onChange={val => setData('issue_date', val)}
                                 />
                             </div>
 
@@ -262,12 +264,12 @@ export default function InvoicesCreate({ customers, products, nextNumber, defaul
                                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                     Payment Due Date *
                                 </label>
-                                <input
-                                    type="date"
+                                <DatePicker
+                                    size="sm"
+                                    className="w-full !py-2"
+                                    placeholder="Select due date"
                                     value={data.due_date}
-                                    onChange={e => setData('due_date', e.target.value)}
-                                    className="w-full text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                                    required
+                                    onChange={val => setData('due_date', val)}
                                 />
                             </div>
                         </div>
@@ -294,20 +296,20 @@ export default function InvoicesCreate({ customers, products, nextNumber, defaul
                                     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                                         <div className="md:col-span-2 space-y-1">
                                             <label className="text-[10px] font-bold text-slate-500 uppercase">Item Type</label>
-                                            <select
+                                            <Select
                                                 value={item.type}
                                                 onChange={e => handleItemChange(idx, 'type', e.target.value)}
                                                 className="w-full text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
                                             >
                                                 <option value="product">Hardware / Product</option>
                                                 <option value="service">Labor / Service</option>
-                                            </select>
+                                            </Select>
                                         </div>
 
                                         {item.type === 'product' ? (
                                             <div className="md:col-span-4 space-y-1">
                                                 <label className="text-[10px] font-bold text-slate-500 uppercase">Select Stock Item</label>
-                                                <select
+                                                <Select
                                                     value={item.product_id}
                                                     onChange={e => handleItemChange(idx, 'product_id', e.target.value)}
                                                     className="w-full text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
@@ -318,7 +320,7 @@ export default function InvoicesCreate({ customers, products, nextNumber, defaul
                                                             {p.brand?.name ? p.brand.name + ' ' : ''}{p.model_name} (Stock: {p.type === 'serialized' ? (p.in_stock_imeis_count ?? 0) : p.quantity}) — UGX {Number(p.selling_price ?? p.base_price ?? 0).toLocaleString()}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </div>
                                         ) : (
                                             <div className="md:col-span-4 space-y-1">

@@ -373,56 +373,56 @@ function LayoutInner({ children }) {
                                 </button>
                             </Dropdown.Trigger>
 
-                            <Dropdown.Content align="right" width="64" contentClasses="bg-[#0f172a] rounded-xl shadow-2xl border border-slate-800/80 overflow-hidden text-left font-sans">
+                            <Dropdown.Content align="right" width="64" contentClasses="bg-white dark:bg-[#0f172a] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden text-left font-sans">
                                 {/* Header with Avatar, Name & Muted Email */}
-                                <div className="px-5 py-4 border-b border-slate-800/80 flex items-center gap-3">
+                                <div className="px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 flex items-center gap-3">
                                     {user?.profile_photo_path ? (
-                                        <img 
-                                            src={user.profile_photo_url} 
-                                            alt={user.name} 
-                                            className="w-10 h-10 rounded-full object-cover shadow-md border-2 border-purple-400/40 shrink-0"
+                                        <img
+                                            src={user.profile_photo_url}
+                                            alt={user.name}
+                                            className="w-10 h-10 rounded-full object-cover shadow-sm border-2 border-indigo-200 dark:border-purple-400/40 shrink-0"
                                         />
                                     ) : (
-                                        <div className="w-10 h-10 rounded-full bg-[#8B5CF6] text-white font-bold flex items-center justify-center text-base shadow-md shrink-0">
+                                        <div className="w-10 h-10 rounded-full bg-[#8B5CF6] text-white font-bold flex items-center justify-center text-base shadow-sm shrink-0">
                                             {user?.name?.charAt(0) || 'U'}
                                         </div>
                                     )}
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-sm font-bold text-white tracking-tight truncate">{user?.name}</p>
-                                        <p className="text-xs text-slate-400 font-normal mt-0.5 truncate">{user?.email}</p>
+                                        <p className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight truncate">{user?.name}</p>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-normal mt-0.5 truncate">{user?.email}</p>
                                     </div>
                                 </div>
 
-                                {/* Profile Link */}
+                                {/* Profile & Settings Links */}
                                 <div className="py-1">
-                                    <Link 
-                                        href={route('profile.edit')} 
-                                        className="flex items-center gap-3 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-white/5 transition-colors"
+                                    <Link
+                                        href={route('profile.edit')}
+                                        className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors"
                                     >
-                                        <User size={18} className="text-slate-400" />
+                                        <User size={17} className="text-slate-400 dark:text-slate-400" />
                                         <span>Profile</span>
                                     </Link>
 
                                     {isAdminOrManager && (
-                                        <Link 
-                                            href={route('settings.index')} 
-                                            className="flex items-center gap-3 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-white/5 transition-colors border-t border-slate-800/60"
+                                        <Link
+                                            href={route('settings.index')}
+                                            className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors border-t border-slate-100 dark:border-slate-800/60"
                                         >
-                                            <Settings size={18} className="text-slate-400" />
+                                            <Settings size={17} className="text-slate-400 dark:text-slate-400" />
                                             <span>Store Settings</span>
                                         </Link>
                                     )}
                                 </div>
 
                                 {/* Log Out Link */}
-                                <div className="border-t border-slate-800/80 py-1">
-                                    <Link 
-                                        href={route('logout')} 
-                                        method="post" 
-                                        as="button" 
-                                        className="flex items-center gap-3 w-full px-5 py-3 text-sm font-semibold text-[#f87171] hover:bg-rose-500/10 transition-colors text-left"
+                                <div className="border-t border-slate-100 dark:border-slate-800 py-1">
+                                    <Link
+                                        href={route('logout')}
+                                        method="post"
+                                        as="button"
+                                        className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors text-left"
                                     >
-                                        <LogOut size={18} className="text-[#f87171]" />
+                                        <LogOut size={17} className="text-rose-500 dark:text-rose-400" />
                                         <span>Log Out</span>
                                     </Link>
                                 </div>

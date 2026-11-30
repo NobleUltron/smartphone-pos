@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useForm, router } from '@inertiajs/react';
 import Modal from '@/Components/Modal';
@@ -322,7 +323,7 @@ export default function ReceiveStockModal({
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                             Select Partner Dealer (Source Shop) *
                         </label>
-                        <select
+                        <Select
                             className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                             value={data.dealer_id}
                             onChange={(e) => setData('dealer_id', e.target.value)}
@@ -332,7 +333,7 @@ export default function ReceiveStockModal({
                             {dealers.map(d => (
                                 <option key={d.id} value={d.id}>{d.name} ({d.phone})</option>
                             ))}
-                        </select>
+                        </Select>
                         {errors.dealer_id && <p className="text-xs text-rose-500 font-bold">{errors.dealer_id}</p>}
                     </div>
 
@@ -463,21 +464,21 @@ export default function ReceiveStockModal({
                                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                         Device Type *
                                     </label>
-                                    <select
+                                    <Select
                                         className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 shadow-sm transition-all"
                                         value={data.type}
                                         onChange={(e) => setData('type', e.target.value)}
                                     >
                                         <option value="serialized">Serialized (Phone / Tablet / Laptop with IMEI)</option>
                                         <option value="bulk">Bulk Accessory / Non-serialized</option>
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 <div className="space-y-1.5">
                                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                         Brand *
                                     </label>
-                                    <select
+                                    <Select
                                         className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 shadow-sm transition-all"
                                         value={data.brand_id}
                                         onChange={(e) => setData('brand_id', e.target.value)}
@@ -487,7 +488,7 @@ export default function ReceiveStockModal({
                                         {brands.map(b => (
                                             <option key={b.id} value={b.id}>{b.name}</option>
                                         ))}
-                                    </select>
+                                    </Select>
                                     {errors.brand_id && <p className="text-xs text-rose-500 font-bold">{errors.brand_id}</p>}
                                 </div>
                             </div>
@@ -497,7 +498,7 @@ export default function ReceiveStockModal({
                                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                         Category *
                                     </label>
-                                    <select
+                                    <Select
                                         className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 shadow-sm transition-all"
                                         value={data.category_id}
                                         onChange={(e) => setData('category_id', e.target.value)}
@@ -507,7 +508,7 @@ export default function ReceiveStockModal({
                                         {categories.map(c => (
                                             <option key={c.id} value={c.id}>{c.name}</option>
                                         ))}
-                                    </select>
+                                    </Select>
                                     {errors.category_id && <p className="text-xs text-rose-500 font-bold">{errors.category_id}</p>}
                                 </div>
 
@@ -550,7 +551,7 @@ export default function ReceiveStockModal({
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div className="space-y-1.5">
                                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Condition</label>
-                                    <select
+                                    <Select
                                         className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 shadow-sm transition-all"
                                         value={data.condition}
                                         onChange={(e) => setData('condition', e.target.value)}
@@ -559,7 +560,7 @@ export default function ReceiveStockModal({
                                         <option value="Refurbished">Refurbished</option>
                                         <option value="Used Grade A">Used Grade A</option>
                                         <option value="Used Grade B">Used Grade B</option>
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="space-y-1.5">
                                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Storage</label>

@@ -5,6 +5,8 @@ import axios from 'axios';
 import { Users, Pencil, Trash2, Search, Plus, ShieldCheck, Mail, Lock, UserSquare, Wrench, RotateCcw, AlertTriangle, X } from 'lucide-react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import Card from '@/Components/SaaS/Card';
 import Button from '@/Components/SaaS/Button';
 import Badge from '@/Components/SaaS/Badge';
@@ -254,8 +256,8 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:flex items-center gap-3">
-                        <select
-                            className="saas-input md:w-44 cursor-pointer"
+                        <Select
+                            className="w-full md:w-44"
                             value={roleFilter}
                             onChange={(e) => setRoleFilter(e.target.value)}
                         >
@@ -264,17 +266,17 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                             <option value="manager">Manager</option>
                             <option value="cashier">Cashier</option>
                             <option value="technician">Technician</option>
-                        </select>
+                        </Select>
 
-                        <select
-                            className="saas-input md:w-40 cursor-pointer"
+                        <Select
+                            className="w-full md:w-40"
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
                         >
                             <option value="all">All Statuses</option>
                             <option value="active">Active</option>
                             <option value="inactive">Inactive</option>
-                        </select>
+                        </Select>
 
                         {(searchQuery || roleFilter !== 'all' || statusFilter !== 'all') && (
                             <Button variant="secondary" onClick={handleResetFilters} icon={RotateCcw}>
@@ -496,7 +498,7 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
                                         <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">System Role</label>
-                                        <select 
+                                        <Select 
                                             className="saas-input w-full disabled:opacity-60" 
                                             value={formData.role} 
                                             onChange={e => {
@@ -514,11 +516,11 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                                             <option value="manager">Store Manager</option>
                                             <option value="cashier">Cashier</option>
                                             <option value="technician">Repair Technician</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                     <div>
                                         <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Status</label>
-                                        <select 
+                                        <Select 
                                             className="saas-input w-full disabled:opacity-60" 
                                             value={formData.status} 
                                             onChange={e => setFormData({...formData, status: e.target.value})}
@@ -526,7 +528,7 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                                         >
                                             <option value="active">Active</option>
                                             <option value="inactive">Inactive</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                 </div>
                                 {isEditingSelf && (
@@ -536,11 +538,12 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                                 )}
                                 <div>
                                     <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Hire Date</label>
-                                    <input 
-                                        type="date" 
-                                        className="saas-input w-full" 
-                                        value={formData.hire_date} 
-                                        onChange={e => setFormData({...formData, hire_date: e.target.value})} 
+                                    <DatePicker
+                                        size="md"
+                                        className="w-full"
+                                        placeholder="Select hire date"
+                                        value={formData.hire_date || ''}
+                                        onChange={val => setFormData({...formData, hire_date: val})}
                                     />
                                 </div>
 
@@ -548,7 +551,7 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                     <div>
                                         <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Sales Commission</label>
-                                        <select
+                                        <Select
                                             className="saas-input w-full"
                                             value={formData.commission_type || 'none'}
                                             onChange={e => setFormData({
@@ -561,7 +564,7 @@ export default function UsersIndex({ auth, users = {}, filters = {}, summary, pe
                                             <option value="per_phone">Fixed UGX / Phone Sold</option>
                                             <option value="profit_percent">% of Net Profit</option>
                                             <option value="revenue_percent">% of Sales Revenue</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                     {formData.commission_type && formData.commission_type !== 'none' && (
                                         <div>

@@ -1,3 +1,5 @@
+import Select from '@/Components/SaaS/Select';
+import DatePicker from '@/Components/SaaS/DatePicker';
 import React, { useState } from 'react';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -623,7 +625,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 Payment Wallet Receiving Cash
                             </label>
-                            <select
+                            <Select
                                 className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                                 value={createForm.data.payment_account_id}
                                 onChange={e => createForm.setData('payment_account_id', e.target.value)}
@@ -633,7 +635,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                         {acc.name} (Balance: UGX {Number(acc.current_balance).toLocaleString()})
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                     )}
 
@@ -691,7 +693,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                             Partner / Investor *
                         </label>
-                        <select
+                        <Select
                             className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                             value={depositForm.data.partner_id}
                             onChange={e => depositForm.setData('partner_id', e.target.value)}
@@ -699,7 +701,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                             {partners.map(p => (
                                 <option key={p.id} value={p.id}>{p.name}</option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
@@ -722,12 +724,12 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 Date *
                             </label>
-                            <input
-                                type="date"
-                                required
-                                className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
+                            <DatePicker
+                                size="md"
+                                className="w-full"
+                                placeholder="Select date"
                                 value={depositForm.data.transaction_date}
-                                onChange={e => depositForm.setData('transaction_date', e.target.value)}
+                                onChange={val => depositForm.setData('transaction_date', val)}
                             />
                         </div>
                     </div>
@@ -736,7 +738,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                             Receiving Payment Wallet (Shop Account)
                         </label>
-                        <select
+                        <Select
                             className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                             value={depositForm.data.payment_account_id}
                             onChange={e => depositForm.setData('payment_account_id', e.target.value)}
@@ -746,7 +748,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                     {acc.name} (Current: UGX {Number(acc.current_balance).toLocaleString()})
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <p className="text-[10px] text-slate-400 mt-0.5">This will automatically credit this wallet's balance in Money & Accounts.</p>
                     </div>
 
@@ -804,7 +806,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                             Partner / Investor *
                         </label>
-                        <select
+                        <Select
                             className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                             value={payoutForm.data.partner_id}
                             onChange={e => payoutForm.setData('partner_id', e.target.value)}
@@ -814,7 +816,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                     {p.name} (Available Cash: UGX {Number(p.cash_balance_available).toLocaleString()})
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
@@ -822,14 +824,14 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 Payout Type
                             </label>
-                            <select
+                            <Select
                                 className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                                 value={payoutForm.data.type}
                                 onChange={e => payoutForm.setData('type', e.target.value)}
                             >
                                 <option value="profit_payout">Profit Payout</option>
                                 <option value="payout">Principal Capital Return</option>
-                            </select>
+                            </Select>
                         </div>
                         <div className="space-y-1">
                             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
@@ -852,7 +854,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                             Disburse From Wallet *
                         </label>
-                        <select
+                        <Select
                             className="w-full px-3.5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-sm"
                             value={payoutForm.data.payment_account_id}
                             onChange={e => payoutForm.setData('payment_account_id', e.target.value)}
@@ -862,7 +864,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                     {acc.name} (Available: UGX {Number(acc.current_balance).toLocaleString()})
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
 
                     <div className="space-y-1">
@@ -1365,7 +1367,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                                     Paid From Shop Wallet (Optional Treasury Outflow)
                                 </label>
-                                <select
+                                <Select
                                     className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
                                     value={refurbData.payment_account_id}
                                     onChange={e => setRefurbData({ ...refurbData, payment_account_id: e.target.value })}
@@ -1376,7 +1378,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                             {acc.name} — Bal: UGX {Number(acc.current_balance).toLocaleString()}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                                     Capitalized under Inventory Refurbishment so both partner stock value and shop profit splits reflect the higher cost.
                                 </p>
@@ -1409,7 +1411,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                 </div>
                                 <div>
                                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Condition</label>
-                                    <select
+                                    <Select
                                         className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
                                         value={refurbData.new_condition}
                                         onChange={e => setRefurbData({ ...refurbData, new_condition: e.target.value })}
@@ -1418,7 +1420,7 @@ export default function PartnersIndex({ partners, metrics, paymentAccounts, unas
                                         <option>Refurbished</option>
                                         <option>Used Grade A</option>
                                         <option>Used Grade B</option>
-                                    </select>
+                                    </Select>
                                 </div>
                             </div>
                         </div>

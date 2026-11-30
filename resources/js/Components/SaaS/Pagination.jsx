@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, router } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Select from '@/Components/SaaS/Select';
 
 /**
  * Shared SaaS Pagination bar supporting both:
@@ -110,17 +111,15 @@ export default function Pagination({
                 <label className="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
                     Rows per page
                 </label>
-                <select
+                <Select
                     value={selectedPerPage}
                     onChange={(e) => setSelectedPerPage(e.target.value)}
-                    className="h-8 px-2.5 pr-7 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
-                >
-                    {options.map((opt) => (
-                        <option key={opt} value={String(opt)}>
-                            {opt}
-                        </option>
-                    ))}
-                </select>
+                    size="sm"
+                    searchable={false}
+                    className="!h-8 min-w-[68px] !rounded-lg !bg-slate-50 dark:!bg-slate-800"
+                    menuClassName="!min-w-[96px]"
+                    options={options.map((opt) => ({ value: String(opt), label: String(opt) }))}
+                />
                 <button
                     type="submit"
                     className="h-8 px-3 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"

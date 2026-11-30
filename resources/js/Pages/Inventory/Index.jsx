@@ -8,6 +8,7 @@ import Card from '@/Components/SaaS/Card';
 import Badge from '@/Components/SaaS/Badge';
 import Button from '@/Components/SaaS/Button';
 import PageHeader from '@/Components/SaaS/PageHeader';
+import Select from '@/Components/SaaS/Select';
 import DataTable from '@/Components/SaaS/DataTable';
 import Pagination from '@/Components/SaaS/Pagination';
 import LabelCard from '@/Components/SaaS/LabelCard';
@@ -895,21 +896,21 @@ export default function Inventory({ auth, products, allProducts = [], categories
                         )}
                     </div>
                     <div className="md:w-44">
-                        <select 
-                            className="saas-input pl-4"
-                            value={selectedType} 
+                        <Select
+                            className="w-full"
+                            value={selectedType}
                             onChange={(e) => setSelectedType(e.target.value)}
                         >
                             <option value="all">All Types</option>
                             <option value="serialized">Serialized (Phones)</option>
                             <option value="bulk">Bulk (Accessories)</option>
-                        </select>
+                        </Select>
                     </div>
 
                     <div className="md:w-48">
-                        <select 
-                            className="saas-input pl-4"
-                            value={selectedCategory} 
+                        <Select
+                            className="w-full"
+                            value={selectedCategory}
                             onChange={(e) => {
                                 setSelectedCategory(e.target.value);
                                 setSelectedBrand('all');
@@ -920,13 +921,13 @@ export default function Inventory({ auth, products, allProducts = [], categories
                             {categories?.map(c => (
                                 <option key={c.id} value={c.id}>{c.name}</option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
 
                     <div className="md:w-48 flex items-center gap-2">
-                        <select 
-                            className="saas-input pl-4 w-full"
-                            value={selectedBrand} 
+                        <Select
+                            className="w-full"
+                            value={selectedBrand}
                             onChange={(e) => {
                                 setSelectedBrand(e.target.value);
                                 setSelectedProduct('all');
@@ -944,7 +945,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                             )?.map(b => (
                                 <option key={b.id} value={b.id}>{b.name}</option>
                             ))}
-                        </select>
+                        </Select>
                         {selectedBrand !== 'all' && (
                             <button title="Delete Selected Brand" className="p-2 shrink-0 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors" onClick={() => handleDeleteBrand(selectedBrand)}>
                                 <Trash2 size={16} />
@@ -954,9 +955,9 @@ export default function Inventory({ auth, products, allProducts = [], categories
 
                     {selectedBrand !== 'all' && (
                         <div className="md:w-48">
-                            <select 
-                                className="saas-input pl-4"
-                                value={selectedProduct} 
+                            <Select
+                                className="w-full"
+                                value={selectedProduct}
                                 onChange={(e) => setSelectedProduct(e.target.value)}
                             >
                                 <option value="all">All Models</option>
@@ -966,7 +967,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                     .map(p => (
                                         <option key={p.id} value={p.id}>{p.model_name}</option>
                                     ))}
-                            </select>
+                            </Select>
                         </div>
                     )}
 
@@ -1225,17 +1226,17 @@ export default function Inventory({ auth, products, allProducts = [], categories
                         
                         <div className="saas-form-group">
                             <label className="saas-label">Category</label>
-                            <select className="saas-input pl-4" value={newProduct.category_id} onChange={e => setNewProduct({...newProduct, category_id: e.target.value})}>
+                            <Select className="saas-input pl-4" value={newProduct.category_id} onChange={e => setNewProduct({...newProduct, category_id: e.target.value})}>
                                 <option value="">-- Choose Category --</option>
                                 {categories?.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                            </select>
+                            </Select>
                         </div>
                         <div className="saas-form-group">
                             <label className="saas-label">Brand</label>
-                            <select className="saas-input pl-4" value={newProduct.brand_id} onChange={e => setNewProduct({...newProduct, brand_id: e.target.value})}>
+                            <Select className="saas-input pl-4" value={newProduct.brand_id} onChange={e => setNewProduct({...newProduct, brand_id: e.target.value})}>
                                 <option value="">-- Choose Brand --</option>
                                 {brands?.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
-                            </select>
+                            </Select>
                         </div>
                         <div className="saas-form-group">
                             <label className="saas-label">Model Name</label>
@@ -1243,10 +1244,10 @@ export default function Inventory({ auth, products, allProducts = [], categories
                         </div>
                         <div className="saas-form-group">
                             <label className="saas-label">Inventory Type</label>
-                            <select className="saas-input pl-4" value={newProduct.type} onChange={e => setNewProduct({...newProduct, type: e.target.value})}>
+                            <Select className="saas-input pl-4" value={newProduct.type} onChange={e => setNewProduct({...newProduct, type: e.target.value})}>
                                 <option value="serialized">Serialized (Smartphones)</option>
                                 <option value="bulk">Bulk (Accessories / Parts)</option>
-                            </select>
+                            </Select>
                         </div>
 
                         {newProduct.type === 'bulk' && (
@@ -1330,10 +1331,10 @@ export default function Inventory({ auth, products, allProducts = [], categories
                     <div className="p-6 overflow-y-auto space-y-4">
                             <div>
                                 <label className="saas-label">Select Product Model</label>
-                                <select className="saas-input pl-4" value={productId} onChange={e => setProductId(e.target.value)}>
+                                <Select className="saas-input pl-4" value={productId} onChange={e => setProductId(e.target.value)}>
                                     <option value="">-- Choose Product --</option>
                                     {allProducts && allProducts?.map(p => <option key={p.id} value={p.id}>{p.brand?.name} {p.model_name}</option>)}
-                                </select>
+                                </Select>
                             </div>
                             
                             {allProducts?.find(p => p.id == productId)?.type === 'bulk' ? (
@@ -1362,12 +1363,12 @@ export default function Inventory({ auth, products, allProducts = [], categories
 
                                     <div>
                                         <label className="saas-label">Condition</label>
-                                        <select className="saas-input pl-4" value={condition} onChange={e => setCondition(e.target.value)}>
+                                        <Select className="saas-input pl-4" value={condition} onChange={e => setCondition(e.target.value)}>
                                             <option>Brand New</option>
                                             <option>Refurbished</option>
                                             <option>Used Grade A</option>
                                             <option>Used Grade B</option>
-                                        </select>
+                                        </Select>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-4">
@@ -1394,12 +1395,12 @@ export default function Inventory({ auth, products, allProducts = [], categories
 
                                     <div>
                                         <label className="saas-label">Funded By (Capital Source)</label>
-                                        <select className="saas-input pl-4" value={partnerInvestorId} onChange={e => setPartnerInvestorId(e.target.value)}>
+                                        <Select className="saas-input pl-4" value={partnerInvestorId} onChange={e => setPartnerInvestorId(e.target.value)}>
                                             <option value="">Shop Own Capital (Default)</option>
                                             {partners.map(p => (
                                                 <option key={p.id} value={p.id}>{p.name} ({p.profit_share_percentage}% profit pool)</option>
                                             ))}
-                                        </select>
+                                        </Select>
                                     </div>
 
                                     <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 space-y-3">
@@ -1440,7 +1441,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                         {Number(refurbCost || 0) > 0 && (
                                             <div>
                                                 <label className="block text-[11px] font-semibold text-amber-900 dark:text-amber-300 mb-1">Pay Repair From Wallet</label>
-                                                <select
+                                                <Select
                                                     className="saas-input pl-4"
                                                     value={refurbAccountId}
                                                     onChange={e => setRefurbAccountId(e.target.value)}
@@ -1451,7 +1452,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                             {acc.name} (Bal: {Number(acc.current_balance).toLocaleString()} UGX)
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </div>
                                         )}
                                     </div>
@@ -1674,7 +1675,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                     )}
                                                 </div>
 
-                                                <select
+                                                <Select
                                                     value={imeiStatusFilter}
                                                     onChange={(e) => setImeiStatusFilter(e.target.value)}
                                                     className="saas-input !py-2 !text-xs sm:w-44"
@@ -1689,7 +1690,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                     <option value="Returned to Supplier">Returned to Supplier ({imeisList.filter(i => i.status === 'Returned to Supplier').length})</option>
                                                     <option value="Reserved">Reserved ({imeisList.filter(i => i.status === 'Reserved').length})</option>
                                                     <option value="Cancelled">Cancelled ({imeisList.filter(i => i.status === 'Cancelled').length})</option>
-                                                </select>
+                                                </Select>
                                             </div>
                                         </div>
                                     </div>
@@ -1917,21 +1918,21 @@ export default function Inventory({ auth, products, allProducts = [], categories
                             </div>
                             <div>
                                 <label className="saas-label">Condition</label>
-                                <select className="saas-input pl-4" value={editingStock.condition} onChange={e => setEditingStock({...editingStock, condition: e.target.value})}>
+                                <Select className="saas-input pl-4" value={editingStock.condition} onChange={e => setEditingStock({...editingStock, condition: e.target.value})}>
                                     <option>Brand New</option>
                                     <option>Refurbished</option>
                                     <option>Used Grade A</option>
                                     <option>Used Grade B</option>
-                                </select>
+                                </Select>
                             </div>
                             <div>
                                 <label className="saas-label">Status</label>
-                                <select className="saas-input pl-4" value={editingStock.status} onChange={e => setEditingStock({...editingStock, status: e.target.value})}>
+                                <Select className="saas-input pl-4" value={editingStock.status} onChange={e => setEditingStock({...editingStock, status: e.target.value})}>
                                     <option>In Stock</option>
                                     <option>Sold</option>
                                     <option>Defective</option>
                                     <option>Reserved</option>
-                                </select>
+                                </Select>
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
@@ -1956,7 +1957,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
 
                             <div>
                                 <label className="saas-label">Funded By (Capital Source)</label>
-                                <select 
+                                <Select 
                                     className="saas-input pl-4" 
                                     value={editingStock.partner_investor_id || ''} 
                                     onChange={e => setEditingStock({...editingStock, partner_investor_id: e.target.value || null})}
@@ -1965,7 +1966,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                     {partners.map(p => (
                                         <option key={p.id} value={p.id}>{p.name} ({p.profit_share_percentage}% profit pool)</option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
                         </div>
                         <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex justify-end gap-3 shrink-0">
@@ -2038,7 +2039,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div className="sm:col-span-2">
                                     <label className="saas-label">Supplier *</label>
-                                    <select
+                                    <Select
                                         className="saas-input pl-4"
                                         value={bulkReturnForm.supplier_id}
                                         onChange={e => setBulkReturnForm({ ...bulkReturnForm, supplier_id: e.target.value })}
@@ -2049,7 +2050,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                 {s.name}{Number(s.credit_balance || 0) > 0 ? ` (Credit: UGX ${Number(s.credit_balance).toLocaleString()})` : ''}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div>
                                     <label className="saas-label">Qty (Max {bulkReturnProduct.quantity}) *</label>
@@ -2118,7 +2119,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                     {bulkReturnForm.resolution === 'refund' && (
                                         <div>
                                             <label className="saas-label">Business Wallet *</label>
-                                            <select
+                                            <Select
                                                 className="saas-input pl-3"
                                                 value={bulkReturnForm.payment_account_id}
                                                 onChange={e => setBulkReturnForm({ ...bulkReturnForm, payment_account_id: e.target.value })}
@@ -2129,7 +2130,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                         {acc.name} (Bal: {Number(acc.current_balance).toLocaleString()})
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </Select>
                                         </div>
                                     )}
                                 </div>
@@ -2229,7 +2230,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                         </span>
                                     )}
                                 </div>
-                                <select
+                                <Select
                                     className="saas-input pl-4"
                                     value={returnForm.supplier_id}
                                     onChange={e => setReturnForm({ ...returnForm, supplier_id: e.target.value })}
@@ -2240,7 +2241,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                             {s.name}{Number(s.credit_balance || 0) > 0 ? ` (Credit: UGX ${Number(s.credit_balance).toLocaleString()})` : ''}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
 
                             <div>
@@ -2291,7 +2292,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                     {returnForm.resolution === 'refund' && (
                                         <div>
                                             <label className="saas-label">Credit Into Business Wallet *</label>
-                                            <select
+                                            <Select
                                                 className="saas-input pl-4"
                                                 value={returnForm.payment_account_id}
                                                 onChange={e => setReturnForm({ ...returnForm, payment_account_id: e.target.value })}
@@ -2302,7 +2303,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                         {acc.name} (Bal: {Number(acc.current_balance).toLocaleString()} UGX)
                                                     </option>
                                                 ))}
-                                            </select>
+                                            </Select>
                                         </div>
                                     )}
                                 </div>
@@ -2324,7 +2325,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             <div>
                                                 <label className="saas-label">New Product Model *</label>
-                                                <select
+                                                <Select
                                                     className="saas-input pl-3 text-sm"
                                                     value={returnForm.replacement_product_id}
                                                     onChange={e => setReturnForm({ ...returnForm, replacement_product_id: e.target.value })}
@@ -2334,7 +2335,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                             {p.brand?.name ? `${p.brand.name} ` : ''}{p.model_name}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </div>
                                             <div>
                                                 <label className="saas-label">New Device IMEI *</label>
@@ -2371,7 +2372,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                             </div>
                                             <div>
                                                 <label className="saas-label">Condition</label>
-                                                <select
+                                                <Select
                                                     className="saas-input pl-3 text-sm"
                                                     value={returnForm.replacement_condition}
                                                     onChange={e => setReturnForm({ ...returnForm, replacement_condition: e.target.value })}
@@ -2380,7 +2381,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                     <option>Refurbished</option>
                                                     <option>Used Grade A</option>
                                                     <option>Used Grade B</option>
-                                                </select>
+                                                </Select>
                                             </div>
                                         </div>
 
@@ -2452,7 +2453,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                     </button>
                                                 </div>
                                                 {returnForm.difference_settlement === 'wallet' && (
-                                                    <select
+                                                    <Select
                                                         className="saas-input pl-3 text-sm"
                                                         value={returnForm.payment_account_id}
                                                         onChange={e => setReturnForm({ ...returnForm, payment_account_id: e.target.value })}
@@ -2463,7 +2464,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                                 {acc.name} (Bal: {Number(acc.current_balance).toLocaleString()} UGX)
                                                             </option>
                                                         ))}
-                                                    </select>
+                                                    </Select>
                                                 )}
                                             </div>
                                         ) : (
@@ -2497,7 +2498,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                     </button>
                                                 </div>
                                                 {returnForm.difference_settlement === 'wallet' && (
-                                                    <select
+                                                    <Select
                                                         className="saas-input pl-3 text-sm"
                                                         value={returnForm.payment_account_id}
                                                         onChange={e => setReturnForm({ ...returnForm, payment_account_id: e.target.value })}
@@ -2508,7 +2509,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                                                 {acc.name} (Bal: {Number(acc.current_balance).toLocaleString()} UGX)
                                                             </option>
                                                         ))}
-                                                    </select>
+                                                    </Select>
                                                 )}
                                             </div>
                                         )}
@@ -2634,7 +2635,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
 
                             <div>
                                 <label className="saas-label">Paid From Shop Wallet (Optional Treasury Outflow)</label>
-                                <select
+                                <Select
                                     className="saas-input pl-4"
                                     value={refurbForm.payment_account_id}
                                     onChange={e => setRefurbForm({ ...refurbForm, payment_account_id: e.target.value })}
@@ -2645,7 +2646,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                             {acc.name} — Bal: UGX {Number(acc.current_balance).toLocaleString()}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                                 <p className="text-[11px] text-slate-500 mt-1">
                                     Capitalized under <strong>Inventory Refurbishment</strong> (moves value from cash to stock cost basis without altering Net Worth).
                                 </p>
@@ -2675,7 +2676,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                 </div>
                                 <div>
                                     <label className="saas-label">Condition</label>
-                                    <select
+                                    <Select
                                         className="saas-input pl-3"
                                         value={refurbForm.new_condition}
                                         onChange={e => setRefurbForm({ ...refurbForm, new_condition: e.target.value })}
@@ -2684,11 +2685,11 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                         <option>Refurbished</option>
                                         <option>Used Grade A</option>
                                         <option>Used Grade B</option>
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div>
                                     <label className="saas-label">Status</label>
-                                    <select
+                                    <Select
                                         className="saas-input pl-3"
                                         value={refurbForm.new_status}
                                         onChange={e => setRefurbForm({ ...refurbForm, new_status: e.target.value })}
@@ -2698,7 +2699,7 @@ export default function Inventory({ auth, products, allProducts = [], categories
                                         <option value="In Transit">In Transit</option>
                                         <option value="Reserved">Reserved</option>
                                         <option value="With Dealer">With Dealer</option>
-                                    </select>
+                                    </Select>
                                 </div>
                             </div>
                         </div>

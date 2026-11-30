@@ -1,3 +1,4 @@
+import Select from '@/Components/SaaS/Select';
 import React, { useState, useMemo, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -1418,7 +1419,7 @@ export default function Dashboard({
                                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
                                     Payout Payment Method *
                                 </label>
-                                <select
+                                <Select
                                     className="w-full rounded-xl border-slate-300 dark:border-slate-700 dark:bg-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500 font-semibold"
                                     value={settleData.payment_method}
                                     onChange={e => setSettleData('payment_method', e.target.value)}
@@ -1428,7 +1429,7 @@ export default function Dashboard({
                                     <option value="MTN MoMo">MTN Mobile Money</option>
                                     <option value="Airtel Money">Airtel Money</option>
                                     <option value="Bank Transfer">Bank Transfer</option>
-                                </select>
+                                </Select>
                                 {settleErrors.payment_method && <p className="text-rose-500 text-xs mt-1">{settleErrors.payment_method}</p>}
                             </div>
 
