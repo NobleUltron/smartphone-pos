@@ -33,6 +33,7 @@ import Dropdown from '@/Components/Dropdown';
 import { Toaster, toast } from 'react-hot-toast';
 import { ThemeProvider, useTheme } from '@/Contexts/ThemeContext';
 import OfflineStatusIndicator from '@/Components/OfflineStatusIndicator';
+import NotificationCenter from '@/Components/SaaS/NotificationCenter';
 import PwaInstallPrompt from '@/Components/PwaInstallPrompt';
 import GlobalSearchModal from '@/Components/SaaS/GlobalSearchModal';
 
@@ -345,43 +346,7 @@ function LayoutInner({ children }) {
                         </button>
 
                         {/* Notifications Dropdown */}
-                        <Dropdown>
-                            <Dropdown.Trigger>
-                                <button className={`p-2 rounded-full transition-colors relative ${isDark ? 'text-slate-400 hover:text-slate-200 hover:bg-slate-800' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-100'}`}>
-                                    <Bell size={20} />
-                                    {usePage().props.notifications?.length > 0 && (
-                                        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse"></span>
-                                    )}
-                                </button>
-                            </Dropdown.Trigger>
-
-                            <Dropdown.Content align="right" width="80" contentClasses="bg-[#0f172a] rounded-xl shadow-2xl border border-slate-800/80 overflow-hidden text-left font-sans">
-                                <div className="px-5 py-4 border-b border-slate-800/80 flex items-center justify-between">
-                                    <span className="text-sm font-bold text-white tracking-tight">Notifications</span>
-                                    {usePage().props.notifications?.length > 0 && (
-                                        <span className="bg-rose-500/20 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-full text-[10px] font-bold">
-                                            {usePage().props.notifications.length} New
-                                        </span>
-                                    )}
-                                </div>
-                                <div className="max-h-72 overflow-y-auto divide-y divide-slate-800/60">
-                                    {usePage().props.notifications?.length > 0 ? (
-                                        usePage().props.notifications.map((n, i) => (
-                                            <Link key={i} href={n.url || '#'} className="block p-4 text-xs hover:bg-white/5 transition-colors">
-                                                <p className="font-bold text-white">{n.title}</p>
-                                                <p className="text-slate-400 mt-1 leading-relaxed">{n.description || n.message}</p>
-                                                <span className="text-[10px] text-slate-500 font-semibold block mt-2">{n.time}</span>
-                                            </Link>
-                                        ))
-                                    ) : (
-                                        <div className="py-8 text-center text-xs text-slate-400">
-                                            <Bell size={24} className="mx-auto mb-2 text-slate-600" />
-                                            No unread notifications
-                                        </div>
-                                    )}
-                                </div>
-                            </Dropdown.Content>
-                        </Dropdown>
+                        <NotificationCenter isDark={isDark} />
 
                         <div className="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block" />
 
