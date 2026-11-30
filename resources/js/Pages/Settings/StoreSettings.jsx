@@ -544,7 +544,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
                                                     placeholder="e.g. E-PoS printer driver (1)"
                                                 />
                                             )}
-                                            <span className="text-[11px] text-slate-500 block">
+                                            <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
                                                 Detected printers on this host. Select your thermal printer (e.g. <code>E-PoS printer driver (1)</code>).
                                             </span>
                                         </div>
@@ -552,23 +552,23 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
                                 )}
 
                                 {data.print_mode === 'qztray' && (
-                                    <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-4">
+                                    <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 space-y-4">
                                         <div className="flex items-center justify-between">
                                             <label className="saas-label mb-0">Windows / System Printer Target</label>
                                             <button
                                                 type="button"
                                                 onClick={checkQzTrayConnection}
                                                 disabled={qzLoadingPrinters}
-                                                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                                                className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 flex items-center gap-1"
                                             >
                                                 <RefreshCw size={12} className={qzLoadingPrinters ? 'animate-spin' : ''} /> Rescan Printers
                                             </button>
                                         </div>
 
                                         {qzStatus === 'disconnected' && (
-                                            <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 space-y-2">
+                                            <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-xl text-xs text-amber-800 dark:text-amber-200 space-y-2">
                                                 <div className="font-bold flex items-center gap-1.5">
-                                                    <AlertTriangle size={15} className="text-amber-600 shrink-0" />
+                                                    <AlertTriangle size={15} className="text-amber-600 dark:text-amber-400 shrink-0" />
                                                     QZ Tray is not running on this computer
                                                 </div>
                                                 <p className="text-[11px] leading-relaxed">
@@ -607,7 +607,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
                                                     placeholder="e.g. E-PoS printer driver (1)"
                                                 />
                                             )}
-                                            <span className="text-[11px] text-slate-500 block">
+                                            <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
                                                 Exact printer name registered in Windows Control Panel / Settings.
                                             </span>
                                         </div>
@@ -615,7 +615,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
                                 )}
 
                                 {data.print_mode === 'network' && (
-                                    <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-4">
+                                    <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 space-y-4">
                                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                             <div className="sm:col-span-2">
                                                 <label className="saas-label">Printer IP Address</label>
@@ -638,7 +638,7 @@ export default function StoreSettings({ auth, settings, windowsPrinters = [], ba
                                                 />
                                             </div>
                                         </div>
-                                        <span className="text-[11px] text-slate-500 block">
+                                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
                                             Standard ESC/POS thermal printers listen for raw byte streams on TCP port 9100.
                                         </span>
                                     </div>

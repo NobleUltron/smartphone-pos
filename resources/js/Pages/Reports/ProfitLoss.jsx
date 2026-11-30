@@ -46,17 +46,21 @@ export default function ProfitLoss({ pnl, settings = {} }) {
     ];
 
     return (
-        <div className="min-h-screen bg-slate-100 dark:bg-slate-950 py-8 px-4 print:bg-white print:p-0">
+        <div className="receipt-wrapper min-h-screen bg-slate-100 dark:bg-slate-950 py-8 px-4 print:min-h-0 print:!bg-white print:p-0">
             <Head title={`Profit & Loss Statement — ${pnl?.period_label || ''}`} />
 
             <style>{`
                 @media print {
                     @page {
                         size: A4 portrait;
-                        margin: 12mm;
+                        margin: 10mm;
                     }
-                    html, body {
+                    html, html.dark, body, html.dark body, #app, [data-page], .receipt-wrapper, .dark .receipt-wrapper {
                         background: #ffffff !important;
+                        background-color: #ffffff !important;
+                        color-scheme: light !important;
+                        min-height: 0 !important;
+                        height: auto !important;
                         -webkit-print-color-adjust: exact !important;
                         print-color-adjust: exact !important;
                     }
@@ -138,7 +142,10 @@ export default function ProfitLoss({ pnl, settings = {} }) {
             </div>
 
             {/* ── OFFICIAL EXECUTIVE A4 PROFIT & LOSS DOCUMENT ───────────────── */}
-            <div className="mx-auto max-w-[860px] bg-white text-slate-900 rounded-2xl shadow-xl p-8 sm:p-10 print:shadow-none print:rounded-none print:max-w-none print:p-0">
+            <div
+                data-receipt-light-mode="true"
+                className="a4-invoice-container mx-auto max-w-[860px] bg-white text-slate-900 rounded-2xl shadow-xl p-6 sm:p-10 print:shadow-none print:rounded-none print:max-w-none print:p-0"
+            >
                 {/* Letterhead */}
                 <div className="flex items-start justify-between gap-4 pb-6 mb-6 border-b-2 border-slate-900">
                     <div className="flex items-center gap-4">

@@ -81,7 +81,7 @@ export default function DailyZReport({ report, settings = {} }) {
     const activeWallets = (report?.wallets || []).filter(w => Number(w.current_balance) > 0);
 
     return (
-        <div className="min-h-screen bg-slate-100 dark:bg-slate-950 py-8 px-4 print:bg-white print:p-0">
+        <div className="receipt-wrapper min-h-screen bg-slate-100 dark:bg-slate-950 py-8 px-4 print:min-h-0 print:!bg-white print:p-0">
             <Head title={`Daily Z-Report — ${report?.formatted_date || ''}`} />
 
             <style>{`
@@ -90,8 +90,12 @@ export default function DailyZReport({ report, settings = {} }) {
                         size: ${format === 'thermal' ? '80mm auto' : 'A4 portrait'};
                         margin: ${format === 'thermal' ? '2mm' : '12mm'};
                     }
-                    html, body {
+                    html, html.dark, body, html.dark body, #app, [data-page], .receipt-wrapper, .dark .receipt-wrapper {
                         background: #ffffff !important;
+                        background-color: #ffffff !important;
+                        color-scheme: light !important;
+                        min-height: 0 !important;
+                        height: auto !important;
                         -webkit-print-color-adjust: exact !important;
                         print-color-adjust: exact !important;
                     }
@@ -191,7 +195,7 @@ export default function DailyZReport({ report, settings = {} }) {
                             value={ownerPhone}
                             onChange={(e) => handleOwnerPhoneChange(e.target.value)}
                             placeholder="e.g. 0772123456 (optional)"
-                            className="border-0 bg-transparent p-0 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:ring-0 w-44"
+                            className="!border-0 !bg-transparent p-0 text-xs font-bold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:ring-0 w-44"
                         />
                     </div>
                 </div>
@@ -199,7 +203,10 @@ export default function DailyZReport({ report, settings = {} }) {
 
             {/* ── 80MM THERMAL Z-REPORT VIEW ───────────────────────────────────── */}
             {format === 'thermal' && (
-                <div className="mx-auto w-full max-w-[340px] bg-white text-slate-900 rounded-2xl shadow-xl p-6 font-mono text-[11px] leading-relaxed print:shadow-none print:rounded-none print:max-w-none print:p-2">
+                <div
+                    data-receipt-light-mode="true"
+                    className="receipt-container mx-auto w-full max-w-[340px] bg-white text-slate-900 rounded-2xl shadow-xl p-6 font-mono text-[11px] leading-relaxed print:shadow-none print:rounded-none print:max-w-none print:p-2"
+                >
                     <div className="text-center pb-3 border-b border-dashed border-slate-300">
                         {storeLogo && (
                             <img src={storeLogo} alt={storeName} className="h-12 mx-auto mb-2 object-contain" />
@@ -298,7 +305,10 @@ export default function DailyZReport({ report, settings = {} }) {
 
             {/* ── OFFICIAL A4 Z-REPORT VIEW ────────────────────────────────────── */}
             {format === 'a4' && (
-                <div className="mx-auto w-full max-w-[820px] bg-white text-slate-900 rounded-2xl shadow-xl p-8 sm:p-10 print:shadow-none print:rounded-none print:max-w-none print:p-0">
+                <div
+                    data-receipt-light-mode="true"
+                    className="a4-invoice-container mx-auto w-full max-w-[820px] bg-white text-slate-900 rounded-2xl shadow-xl p-6 sm:p-10 print:shadow-none print:rounded-none print:max-w-none print:p-0"
+                >
                     {/* Executive Header */}
                     <div className="flex items-start justify-between gap-4 pb-6 mb-6 border-b-2 border-slate-900">
                         <div className="flex items-center gap-4">
