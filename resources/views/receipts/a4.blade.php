@@ -2,37 +2,62 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Receipt - #{{ $receipt->receiptNumber }}</title>
+    <title>Receipt #{{ $receipt->receiptNumber }} - A4 Invoice</title>
     <style>
         @page {
             margin: 10mm 12mm;
             size: a4 portrait;
         }
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 11px;
             line-height: 1.4;
-            color: #1e293b;
+            color: #0f172a;
             background: #ffffff;
             margin: 0;
             padding: 0;
         }
+        .font-mono {
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        /* Header */
         .header-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 15px;
             border-bottom: 2px solid #0f172a;
             padding-bottom: 10px;
+            margin-bottom: 12px;
         }
         .header-table td {
             vertical-align: top;
+            padding-bottom: 10px;
+        }
+        .store-brand-table {
+            border-collapse: collapse;
+        }
+        .store-brand-table td {
+            vertical-align: top;
+            padding: 0;
+        }
+        .store-logo {
+            max-height: 46px;
+            max-width: 130px;
+            margin-right: 10px;
+            border-radius: 6px;
         }
         .store-title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
             color: #0f172a;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: -0.2px;
+            line-height: 1.05;
             margin-bottom: 3px;
         }
         .store-sub {
@@ -40,243 +65,261 @@
             color: #475569;
             line-height: 1.35;
         }
-        .doc-title {
-            font-size: 20px;
-            font-weight: 900;
-            color: #0f172a;
-            text-align: right;
+        .doc-pill {
+            display: inline-block;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 3px;
+            letter-spacing: 1.2px;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-bottom: 5px;
         }
         .doc-meta {
             font-size: 10px;
             color: #475569;
             text-align: right;
-            line-height: 1.4;
+            line-height: 1.45;
+        }
+        .doc-meta strong {
+            color: #0f172a;
         }
         .status-badge {
             display: inline-block;
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 3px 8px;
+            padding: 2px 6px;
             border-radius: 4px;
             margin-top: 3px;
         }
-        .status-paid { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-        .status-partial { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
-        .status-refunded { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-        .status-pending { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .status-paid { background: #dcfce7; color: #166534; }
+        .status-partial { background: #fef9c3; color: #854d0e; }
+        .status-refunded { background: #fee2e2; color: #991b1b; }
+        .status-pending { background: #f1f5f9; color: #475569; }
 
+        /* Customer & Payment Info Cards */
         .meta-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
         .meta-table td {
             vertical-align: top;
             width: 50%;
         }
-        .box {
+        .info-box {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 10px;
-            min-height: 85px;
+            border-radius: 7px;
+            padding: 9px 11px;
+            min-height: 66px;
         }
-        .box-title {
-            font-size: 10px;
+        .info-label {
+            font-size: 8.5px;
             font-weight: 800;
             text-transform: uppercase;
-            color: #64748b;
-            letter-spacing: 0.5px;
-            margin-bottom: 5px;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 3px;
+            letter-spacing: 0.6px;
+            color: #94a3b8;
+            margin-bottom: 3px;
         }
         .client-name {
-            font-size: 13px;
-            font-weight: bold;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .info-line {
+            font-size: 10px;
+            color: #475569;
+            margin-top: 2px;
+        }
+        .kv-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .kv-table td {
+            padding: 1.5px 0;
+            font-size: 10px;
+            color: #334155;
+        }
+        .kv-table td.kv-val {
+            text-align: right;
+            font-weight: 700;
             color: #0f172a;
         }
 
+        /* Items Table */
         .items-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+        }
+        .items-table thead tr {
+            background: #0f172a;
         }
         .items-table th {
             background: #0f172a;
             color: #ffffff;
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.4px;
             padding: 7px 8px;
-            border: 1px solid #0f172a;
             text-align: left;
             white-space: nowrap;
         }
-        .items-table th.text-right, .items-table td.text-right {
-            text-align: right;
-            white-space: nowrap;
-        }
-        .items-table th.text-center, .items-table td.text-center {
-            text-align: center;
-        }
         .items-table td {
-            padding: 7px 8px;
+            padding: 8px;
             border-bottom: 1px solid #e2e8f0;
             font-size: 10.5px;
-            vertical-align: top;
+            vertical-align: middle;
         }
-        .items-table tr:nth-child(even) td {
-            background: #f8fafc;
-        }
-        .item-desc {
-            font-weight: bold;
+        .item-name {
+            font-weight: 700;
             color: #0f172a;
             font-size: 11px;
+        }
+        .item-notes {
+            font-size: 9.5px;
+            color: #64748b;
+            font-style: italic;
+            margin-top: 2px;
         }
         .imei-badge {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 9px;
-            background: #f1f5f9;
-            color: #334155;
-            padding: 1px 4px;
-            border-radius: 3px;
             display: inline-block;
-            margin-top: 1px;
-            border: 1px solid #cbd5e1;
-        }
-
-        .totals-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 5px;
-            margin-bottom: 15px;
-        }
-        .totals-table td {
-            vertical-align: top;
-        }
-        .totals-box {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .totals-box td {
-            padding: 4px 8px;
-            font-size: 11px;
-        }
-        .totals-box .label {
-            text-align: right;
-            color: #64748b;
-            font-weight: 600;
-            white-space: nowrap;
-            padding-right: 12px;
-        }
-        .totals-box .value {
-            text-align: right;
-            font-weight: bold;
-            color: #0f172a;
-            white-space: nowrap;
-        }
-        .totals-box .grand-total td {
             background: #f1f5f9;
-            border-top: 2px solid #0f172a;
-            border-bottom: 1px solid #cbd5e1;
-            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #1e293b;
         }
-        .totals-box .grand-total .label {
-            font-size: 11.5px;
-            font-weight: 900;
-            color: #0f172a;
-            white-space: nowrap;
-        }
-        .totals-box .grand-total .value {
-            font-size: 12.5px;
-            font-weight: 900;
-            color: #0f172a;
-            white-space: nowrap;
-        }
-        .totals-box .balance-row td {
-            background: #fff1f2;
-            border-top: 1px solid #fecdd3;
-            border-bottom: 2px solid #e11d48;
-            padding: 6px 8px;
-        }
-        .totals-box .balance-row .label {
-            font-size: 11.5px;
-            font-weight: 900;
-            color: #be123c;
-            white-space: nowrap;
-        }
-        .totals-box .balance-row .value {
-            font-size: 12.5px;
-            font-weight: 900;
-            color: #be123c;
+        .warranty-pill {
+            display: inline-block;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
             white-space: nowrap;
         }
 
-        .terms-section {
+        /* Full-Width Financial Summary Card */
+        .summary-card {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+        .summary-top {
+            background: #f8fafc;
+            padding: 8px 12px;
+        }
+        .summary-row-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .summary-row-table td {
+            padding: 2.5px 0;
+            font-size: 10.5px;
+        }
+        .summary-grand-bar {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 9px 12px;
+        }
+        .summary-grand-bar td {
+            color: #ffffff;
+            vertical-align: middle;
+        }
+        .summary-bottom {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 7px 12px;
+        }
+
+        /* Terms */
+        .terms-card {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 8px 10px;
-            margin-bottom: 15px;
-            font-size: 8.5px;
-            color: #475569;
-            line-height: 1.35;
+            border-radius: 7px;
+            padding: 9px 11px;
+            margin-bottom: 14px;
+            page-break-inside: avoid;
         }
         .terms-title {
             font-size: 9.5px;
             font-weight: 800;
             text-transform: uppercase;
-            color: #0f172a;
-            margin-bottom: 4px;
             letter-spacing: 0.5px;
+            color: #1e293b;
+            margin-bottom: 5px;
         }
-        .terms-list {
-            margin: 0;
-            padding-left: 12px;
+        .terms-table {
+            width: 100%;
+            border-collapse: collapse;
         }
-        .terms-list li {
-            margin-bottom: 2px;
+        .terms-table td {
+            width: 50%;
+            vertical-align: top;
+            font-size: 9.5px;
+            color: #475569;
+            line-height: 1.4;
+            padding: 1.5px 8px 1.5px 0;
         }
 
+        /* Signatures */
         .signatures-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            margin-top: 6px;
             page-break-inside: avoid;
         }
         .signatures-table td {
             width: 50%;
             vertical-align: top;
-            padding: 0 15px;
+            text-align: center;
+            padding: 22px 16px 4px 16px;
         }
         .sig-line {
-            border-bottom: 1px dashed #94a3b8;
-            height: 38px;
-            margin-bottom: 5px;
+            border-top: 1px solid #94a3b8;
+            padding-top: 5px;
         }
         .sig-label {
-            font-size: 9.5px;
-            color: #64748b;
-            font-weight: bold;
-            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: 700;
+            color: #0f172a;
         }
         .sig-sub {
-            font-size: 8px;
-            color: #94a3b8;
-        }
-        .footer-note {
-            text-align: center;
             font-size: 8.5px;
             color: #64748b;
+            margin-top: 1px;
+        }
+
+        /* Footer & Barcode */
+        .footer-table {
+            width: 100%;
+            border-collapse: collapse;
             margin-top: 10px;
-            border-top: 1px dashed #cbd5e1;
-            padding-top: 5px;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 6px;
+            page-break-inside: avoid;
+        }
+        .footer-table td {
+            vertical-align: middle;
+            padding-top: 6px;
+            font-size: 8.5px;
+            color: #94a3b8;
         }
     </style>
 </head>
@@ -286,93 +329,115 @@
         $logoSrc = null;
         if (!empty($receipt->storeLogo)) {
             $clean = ltrim($receipt->storeLogo, '/\\');
-            if (file_exists(public_path($clean))) {
+            if (str_starts_with($receipt->storeLogo, 'data:image')) {
+                $logoSrc = $receipt->storeLogo;
+            } elseif (file_exists(public_path($clean))) {
                 $logoSrc = public_path($clean);
             } elseif (file_exists(storage_path('app/public/' . str_replace(['storage/', 'public/'], '', $clean)))) {
                 $logoSrc = storage_path('app/public/' . str_replace(['storage/', 'public/'], '', $clean));
-            } elseif (str_starts_with($receipt->storeLogo, 'data:image')) {
-                $logoSrc = $receipt->storeLogo;
             }
         }
-        $storeEmail = $receipt->storeEmail ?? \App\Models\Setting::get('store_email', \App\Models\Setting::get('shop_email'));
-        $tinNumber = $receipt->tinNumber ?? \App\Models\Setting::get('tin_number');
+
+        $showCustomerPhone = !empty($receipt->customerPhone)
+            && !str_starts_with(strtoupper((string) $receipt->customerPhone), 'WALKIN-');
+
+        $termsList = !empty($receipt->termsConditions) && count($receipt->termsConditions) > 0
+            ? array_values($receipt->termsConditions)
+            : [
+                'Warranty claims strictly require presentation of this original tax invoice by the original purchaser.',
+                'Device IMEI and serial number must match store records; damaged or removed warranty seals void coverage.',
+                'Warranty strictly covers manufacturer hardware faults and component failure under normal recommended use.',
+                'Physical impact, drops, cracked screens, casing pressure damage, or liquid intrusion void all warranty.',
+                'Unauthorized third-party repair, unapproved casing disassembly, jailbreaking, or OS tampering voids warranty.',
+                'Goods once inspected and accepted in good working condition are not refundable for cash.',
+                'Batteries, power adapters, charging cables, and consumable accessories carry a limited 30-day warranty.',
+                'All warranty assessment claims require a 24-72 hour diagnostic period prior to repair or replacement.',
+            ];
+        $termRows = array_chunk($termsList, 2);
+
+        // Pure-PHP Code128B SVG generator for INV-# barcode
+        $barcodeText = 'INV-' . $receipt->receiptNumber;
+        $c128Patterns = [
+            '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213',
+            '221312','231212','112232','122132','122231','113222','123122','123221','223211','221132',
+            '221231','213212','223112','312131','311222','321122','321221','312212','322112','322211',
+            '212123','212321','232121','111323','131123','131321','112313','132113','132311','211313',
+            '231113','231311','112133','112331','132131','113123','113321','133121','313121','211331',
+            '231131','213113','213311','213131','311123','311321','331121','312113','312311','332111',
+            '314111','221411','431111','111224','111422','121124','121421','141122','141221','112214',
+            '112412','122114','122411','142112','142211','241211','221114','413111','241112','134111',
+            '111242','121142','121241','114212','124112','124211','411212','421112','421211','212141',
+            '214121','412121','111143','111341','131141','114113','114311','411113','411311','113141',
+            '114131','311141','411131','211412','211214','211232','2331112',
+        ];
+        $codes = [104]; // Start B
+        $checksum = 104;
+        $len = strlen($barcodeText);
+        for ($i = 0; $i < $len; $i++) {
+            $ord = ord($barcodeText[$i]) - 32;
+            if ($ord < 0 || $ord > 95) $ord = 0;
+            $codes[] = $ord;
+            $checksum += $ord * ($i + 1);
+        }
+        $codes[] = $checksum % 103;
+        $codes[] = 106; // Stop
+
+        $bars = [];
+        $xPos = 0;
+        foreach ($codes as $code) {
+            $pat = $c128Patterns[$code] ?? '212222';
+            $pLen = strlen($pat);
+            for ($j = 0; $j < $pLen; $j++) {
+                $w = (int) $pat[$j];
+                if ($j % 2 === 0) {
+                    $bars[] = [$xPos, $w];
+                }
+                $xPos += $w;
+            }
+        }
+        $svgWidth = max(1, $xPos);
     @endphp
 
     <!-- Top Header -->
     <table class="header-table">
         <tr>
-            <td style="width: 55%;">
-                @if($logoSrc)
-                    <img src="{{ $logoSrc }}" style="max-height: 42px; max-width: 150px; margin-bottom: 4px;" alt="Logo"><br>
-                @endif
-                <div class="store-title">{{ $receipt->storeName }}</div>
-                <div class="store-sub">
-                    @if($receipt->storeAddress)
-                        {{ $receipt->storeAddress }}<br>
-                    @endif
-                    @if($receipt->storePhone)
-                        <strong>Tel:</strong> {{ $receipt->storePhone }}
-                    @endif
-                    @if(!empty($storeEmail))
-                        @if($receipt->storePhone) | @endif <strong>Email:</strong> {{ $storeEmail }}
-                    @endif
-                    <br>
-                    @if(!empty($tinNumber))
-                        <strong>Vendor TIN:</strong> {{ $tinNumber }}
-                    @endif
-                </div>
+            <td style="width: 58%;">
+                <table class="store-brand-table">
+                    <tr>
+                        @if($logoSrc)
+                            <td>
+                                <img src="{{ $logoSrc }}" class="store-logo" alt="Logo">
+                            </td>
+                        @endif
+                        <td>
+                            <div class="store-title">{{ $receipt->storeName }}</div>
+                            <div class="store-sub">
+                                @if($receipt->storeAddress)
+                                    {{ $receipt->storeAddress }}<br>
+                                @endif
+                                @if($receipt->storePhone)
+                                    Tel: {{ $receipt->storePhone }}
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+                </table>
             </td>
-            <td style="width: 45%;">
-                <div class="doc-title">RETAIL SALES RECEIPT</div>
+            <td style="width: 42%; text-align: right;">
+                <div class="doc-pill">Retail Sales Receipt</div>
                 <div class="doc-meta">
-                    <strong>Receipt No:</strong> #{{ $receipt->receiptNumber }}<br>
-                    <strong>Date & Time:</strong> {{ $receipt->dateTime }}<br>
-                    <strong>Cashier:</strong> {{ $receipt->cashierName }}<br>
-                    <strong>Payment Mode:</strong> {{ strtoupper($receipt->paymentMethod) }}<br>
-                    @if($receipt->isRefunded)
-                        <span class="status-badge status-refunded">Refunded</span>
-                    @elseif(strtolower($receipt->paymentStatus) === 'partial')
-                        <span class="status-badge status-partial">Partial Payment</span>
-                    @elseif(strtolower($receipt->paymentStatus) === 'pending')
-                        <span class="status-badge status-pending">Pending</span>
-                    @else
-                        <span class="status-badge status-paid">{{ strtoupper($receipt->paymentStatus) }}</span>
-                    @endif
-                </div>
-            </td>
-        </tr>
-    </table>
-
-    <!-- Customer Details & Transaction Info Cards -->
-    <table class="meta-table">
-        <tr>
-            <td style="padding-right: 8px;">
-                <div class="box">
-                    <div class="box-title">Billed To / Customer</div>
-                    <div class="client-name">
-                        {{ $receipt->customerName ?: 'Walk-in Customer' }}
-                    </div>
-                    @if($receipt->customerPhone)
-                        <div style="font-size: 10px; color: #475569; margin-top: 2px;">
-                            <strong>Phone:</strong> {{ $receipt->customerPhone }}
-                        </div>
-                    @endif
-                    @if($receipt->dealerName)
-                        <div style="font-size: 10px; color: #475569; margin-top: 2px;">
-                            <strong>Dealer/Partner:</strong> {{ $receipt->dealerName }} @if($receipt->dealerPhone)({{ $receipt->dealerPhone }})@endif
-                        </div>
-                    @endif
-                </div>
-            </td>
-            <td style="padding-left: 8px;">
-                <div class="box">
-                    <div class="box-title">Transaction & Receipt Info</div>
-                    <div style="font-size: 10px; color: #334155; line-height: 1.45;">
-                        <strong>Transaction ID:</strong> #{{ $receipt->receiptNumber }}<br>
-                        <strong>Currency:</strong> {{ $receipt->currency }}<br>
-                        <strong>Payment Method:</strong> {{ strtoupper($receipt->paymentMethod) }}<br>
-                        @if($receipt->isRepair)
-                            <strong>Service:</strong> Repair Ticket #{{ $receipt->repairCode }} ({{ $receipt->repairDevice }})
+                    <div class="font-mono">Receipt #: <strong>#{{ $receipt->receiptNumber }}</strong></div>
+                    <div class="font-mono">Date: <strong>{{ $receipt->dateTime }}</strong></div>
+                    <div class="font-mono">Sales Rep: <strong>{{ $receipt->cashierName }}</strong></div>
+                    <div>
+                        @if($receipt->isRefunded)
+                            <span class="status-badge status-refunded">Refunded</span>
+                        @elseif(strtolower($receipt->paymentStatus) === 'partial')
+                            <span class="status-badge status-partial">Partial Payment</span>
+                        @elseif(strtolower($receipt->paymentStatus) === 'pending')
+                            <span class="status-badge status-pending">Pending</span>
+                        @else
+                            <span class="status-badge status-paid">{{ strtoupper($receipt->paymentStatus) }}</span>
                         @endif
                     </div>
                 </div>
@@ -380,175 +445,227 @@
         </tr>
     </table>
 
-    <!-- Line Items Table -->
+    <!-- Customer & Payment Info Cards -->
+    <table class="meta-table">
+        <tr>
+            <td style="padding-right: 6px;">
+                <div class="info-box">
+                    <div class="info-label">Billed To (Customer)</div>
+                    <div class="client-name">{{ $receipt->customerName ?: 'Walk-in Customer' }}</div>
+                    @if($showCustomerPhone)
+                        <div class="info-line font-mono">Tel: {{ $receipt->customerPhone }}</div>
+                    @endif
+                    @if($receipt->dealerName)
+                        <div class="info-line" style="color: #4338ca; font-weight: 700;">
+                            Partner/Dealer: {{ $receipt->dealerName }} @if($receipt->dealerPhone)({{ $receipt->dealerPhone }})@endif
+                        </div>
+                    @endif
+                </div>
+            </td>
+            <td style="padding-left: 6px;">
+                <div class="info-box">
+                    <div class="info-label">Payment &amp; Order Info</div>
+                    <table class="kv-table">
+                        <tr>
+                            <td>Payment Method:</td>
+                            <td class="kv-val">{{ $receipt->paymentMethod }}</td>
+                        </tr>
+                        <tr>
+                            <td>Currency:</td>
+                            <td class="kv-val">{{ $receipt->currency }}</td>
+                        </tr>
+                        @if($receipt->isRepair)
+                            <tr>
+                                <td style="color: #4338ca;">Repair Ticket:</td>
+                                <td class="kv-val" style="color: #4338ca;">#{{ $receipt->repairCode }}</td>
+                            </tr>
+                        @endif
+                    </table>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Products & IMEI Warranty Table -->
     <table class="items-table">
         <thead>
             <tr>
                 <th style="width: 4%;" class="text-center">#</th>
-                <th style="width: 38%;">Description & Specifications</th>
-                <th style="width: 20%;">IMEI / Serial Number</th>
-                <th style="width: 10%;" class="text-center">Warranty</th>
+                <th style="width: 34%;">Item &amp; Specifications</th>
+                <th style="width: 21%;">IMEI / Serial Number</th>
+                <th style="width: 11%;" class="text-center">Warranty</th>
                 <th style="width: 13%;" class="text-right">Unit Price ({{ $receipt->currency }})</th>
-                <th style="width: 4%;" class="text-center">Qty</th>
-                <th style="width: 14%;" class="text-right">Total ({{ $receipt->currency }})</th>
+                <th style="width: 5%;" class="text-center">Qty</th>
+                <th style="width: 12%;" class="text-right">Total ({{ $receipt->currency }})</th>
             </tr>
         </thead>
         <tbody>
             @foreach($receipt->items as $idx => $item)
                 <tr>
-                    <td class="text-center" style="color: #64748b; font-weight: bold;">{{ $idx + 1 }}</td>
+                    <td class="text-center font-mono" style="color: #94a3b8;">{{ $idx + 1 }}</td>
                     <td>
-                        <div class="item-desc">{{ $item['description'] }}</div>
+                        <div class="item-name">{{ $item['description'] }}</div>
                         @if(!empty($item['notes']))
-                            <div style="font-size: 9px; color: #64748b; margin-top: 1px;">{!! nl2br(e($item['notes'])) !!}</div>
+                            <div class="item-notes">{!! nl2br(e($item['notes'])) !!}</div>
                         @endif
                     </td>
                     <td>
                         @if(!empty($item['imei']))
                             <span class="imei-badge">{{ $item['imei'] }}</span>
                         @else
-                            <span style="color: #94a3b8; font-size: 9px;">Standard Stock</span>
+                            <span style="color: #94a3b8; font-style: italic; font-size: 9.5px;">Standard Stock</span>
                         @endif
                     </td>
                     <td class="text-center">
                         @if(!empty($item['warranty_months']) && $item['warranty_months'] > 0)
-                            <span style="color: #15803d; font-weight: bold; background: #dcfce7; padding: 1px 5px; border-radius: 3px; font-size: 9px; border: 1px solid #86efac;">
-                                {{ $item['warranty_months'] }} Mo
-                            </span>
+                            <span class="warranty-pill">{{ $item['warranty_months'] }} Mo</span>
                         @else
-                            <span style="color: #94a3b8; font-size: 9px;">None</span>
+                            <span style="color: #94a3b8; font-size: 9.5px;">None</span>
                         @endif
                     </td>
                     <td class="text-right font-mono" style="white-space: nowrap;">{{ number_format($item['unit_price']) }}</td>
-                    <td class="text-center" style="font-weight: bold;">{{ $item['quantity'] }}</td>
-                    <td class="text-right font-mono" style="font-weight: bold; white-space: nowrap;">{{ number_format($item['total_price']) }}</td>
+                    <td class="text-center" style="font-weight: 700;">{{ $item['quantity'] }}</td>
+                    <td class="text-right font-mono" style="font-weight: 700; white-space: nowrap;">{{ number_format($item['total_price']) }}</td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 
-    <!-- Totals & Payment Summary Table -->
-    <table class="totals-table">
-        <tr>
-            <td style="width: 48%; padding-right: 15px;">
-                <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 8px 10px; font-size: 9.5px; line-height: 1.45;">
-                    <strong style="color: #0f172a; text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.3px;">Payment & Settlement:</strong>
-                    <div style="color: #475569; margin-top: 3px;">
-                        <div>Mode of Payment: <strong>{{ strtoupper($receipt->paymentMethod) }}</strong></div>
-                        <div>Served by Cashier: <strong>{{ $receipt->cashierName }}</strong></div>
-                        <div>Transaction Reference: <strong>#{{ $receipt->receiptNumber }}</strong></div>
-                        @if($receipt->tradeInValue > 0 && !empty($receipt->tradeInDevice))
-                            <div style="margin-top: 4px; padding-top: 4px; border-top: 1px dotted #cbd5e1; color: #2563eb;">
-                                Trade-in Device: <strong>{{ $receipt->tradeInDevice }}</strong>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-            </td>
-            <td style="width: 52%;">
-                <table class="totals-box">
+    <!-- Full-Width Financial Summary Breakdown -->
+    <div class="summary-card">
+        <div class="summary-top">
+            <table class="summary-row-table">
+                <tr>
+                    <td style="font-weight: 600; color: #334155;">Subtotal</td>
+                    <td class="text-right font-mono" style="font-weight: 700; font-size: 11.5px; color: #0f172a;">
+                        {{ $receipt->currency }} {{ number_format($receipt->subtotal) }}
+                    </td>
+                </tr>
+                @if($receipt->discount > 0)
                     <tr>
-                        <td class="label">Subtotal:</td>
-                        <td class="value font-mono">{{ number_format($receipt->subtotal) }} {{ $receipt->currency }}</td>
+                        <td style="font-weight: 600; color: #e11d48; border-top: 1px solid #f1f5f9; padding-top: 4px;">Discount / Markdown</td>
+                        <td class="text-right font-mono" style="font-weight: 700; color: #e11d48; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                            -{{ $receipt->currency }} {{ number_format($receipt->discount) }}
+                        </td>
                     </tr>
-                    @if($receipt->discount > 0)
-                        <tr>
-                            <td class="label" style="color: #e11d48;">Discount / Markdown:</td>
-                            <td class="value font-mono" style="color: #e11d48;">-{{ number_format($receipt->discount) }} {{ $receipt->currency }}</td>
-                        </tr>
-                    @endif
-                    @if($receipt->tradeInValue > 0)
-                        <tr>
-                            <td class="label" style="color: #2563eb;">Trade-in Allowance:</td>
-                            <td class="value font-mono" style="color: #2563eb;">-{{ number_format($receipt->tradeInValue) }} {{ $receipt->currency }}</td>
-                        </tr>
-                    @endif
-                    <tr class="grand-total">
-                        <td class="label">TOTAL DUE:</td>
-                        <td class="value font-mono">{{ number_format($receipt->finalAmount) }} {{ $receipt->currency }}</td>
+                @endif
+                @if($receipt->tradeInValue > 0)
+                    <tr>
+                        <td style="font-weight: 700; color: #2563eb; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                            Trade-in Allowance
+                            @if(!empty($receipt->tradeInDevice))
+                                <div style="font-size: 9.5px; font-weight: 400; color: #64748b;">&rarr; Device: {{ $receipt->tradeInDevice }}</div>
+                            @endif
+                        </td>
+                        <td class="text-right font-mono" style="font-weight: 700; color: #2563eb; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                            -{{ $receipt->currency }} {{ number_format($receipt->tradeInValue) }}
+                        </td>
                     </tr>
-                    @if(strtolower($receipt->paymentMethod) === 'cash' && $receipt->tenderedAmount > 0)
-                        <tr>
-                            <td class="label">Amount Tendered (CASH):</td>
-                            <td class="value font-mono">{{ number_format($receipt->tenderedAmount) }} {{ $receipt->currency }}</td>
-                        </tr>
-                        <tr>
-                            <td class="label" style="color: #15803d; font-weight: bold;">Change Returned:</td>
-                            <td class="value font-mono" style="color: #15803d; font-weight: bold; font-size: 11.5px;">{{ number_format($receipt->changeDue) }} {{ $receipt->currency }}</td>
-                        </tr>
-                    @elseif(strtolower($receipt->paymentMethod) === 'layaway' || $receipt->isRepair)
-                        <tr>
-                            <td class="label" style="color: #15803d;">Total Paid to Date:</td>
-                            <td class="value font-mono" style="color: #15803d;">{{ number_format($receipt->layawayPaid) }} {{ $receipt->currency }}</td>
-                        </tr>
-                        @if($receipt->layawayBalance > 0)
-                            <tr class="balance-row">
-                                <td class="label">REMAINING BALANCE:</td>
-                                <td class="value font-mono">{{ number_format($receipt->layawayBalance) }} {{ $receipt->currency }}</td>
-                            </tr>
-                        @else
-                            <tr>
-                                <td class="label" style="color: #15803d; font-weight: bold;">Balance Due:</td>
-                                <td class="value font-mono" style="color: #15803d; font-weight: bold;">0 {{ $receipt->currency }} (FULLY PAID)</td>
-                            </tr>
-                        @endif
-                    @endif
-                </table>
-            </td>
-        </tr>
-    </table>
+                @endif
+            </table>
+        </div>
 
-    <!-- Warranty Policy & Store Terms -->
-    @if(!empty($receipt->termsConditions) && count($receipt->termsConditions) > 0)
-        @php
-            $terms = $receipt->termsConditions;
-            $half = ceil(count($terms) / 2);
-            $termsCol1 = array_slice($terms, 0, $half);
-            $termsCol2 = array_slice($terms, $half);
-        @endphp
-        <div class="terms-section">
-            <div class="terms-title">Official Warranty Policy & Store Terms</div>
+        <div class="summary-grand-bar">
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
-                    <td style="width: 50%; vertical-align: top; padding-right: 10px;">
-                        <ul class="terms-list">
-                            @foreach($termsCol1 as $term)
-                                <li>{{ $term }}</li>
-                            @endforeach
-                        </ul>
-                    </td>
-                    <td style="width: 50%; vertical-align: top; padding-left: 10px;">
-                        <ul class="terms-list">
-                            @foreach($termsCol2 as $term)
-                                <li>{{ $term }}</li>
-                            @endforeach
-                        </ul>
+                    <td style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;">TOTAL DUE</td>
+                    <td class="text-right font-mono" style="font-size: 17px; font-weight: 900;">
+                        {{ $receipt->currency }} {{ number_format($receipt->finalAmount) }}
                     </td>
                 </tr>
             </table>
         </div>
-    @endif
 
-    <!-- Signatures and Official Stamp -->
+        @if((strtolower($receipt->paymentMethod) === 'cash' && $receipt->tenderedAmount > 0) || strtolower($receipt->paymentMethod) === 'layaway' || $receipt->isRepair)
+            <div class="summary-bottom">
+                <table class="summary-row-table">
+                    @if(strtolower($receipt->paymentMethod) === 'cash' && $receipt->tenderedAmount > 0)
+                        <tr>
+                            <td style="color: #475569;">Amount Tendered ({{ $receipt->paymentMethod }})</td>
+                            <td class="text-right font-mono" style="font-weight: 700; color: #0f172a;">
+                                {{ $receipt->currency }} {{ number_format($receipt->tenderedAmount) }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color: #047857; font-weight: 700; border-top: 1px solid #f1f5f9; padding-top: 4px;">Change Returned</td>
+                            <td class="text-right font-mono" style="color: #047857; font-weight: 800; font-size: 11.5px; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                                {{ $receipt->currency }} {{ number_format($receipt->changeDue) }}
+                            </td>
+                        </tr>
+                    @elseif(strtolower($receipt->paymentMethod) === 'layaway' || $receipt->isRepair)
+                        <tr>
+                            <td style="color: #475569;">Total Paid to Date</td>
+                            <td class="text-right font-mono" style="font-weight: 700; color: #0f172a;">
+                                {{ $receipt->currency }} {{ number_format($receipt->layawayPaid) }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color: #e11d48; font-weight: 700; border-top: 1px solid #f1f5f9; padding-top: 4px;">Remaining Balance Due</td>
+                            <td class="text-right font-mono" style="color: #e11d48; font-weight: 800; font-size: 11.5px; border-top: 1px solid #f1f5f9; padding-top: 4px;">
+                                {{ $receipt->currency }} {{ number_format($receipt->layawayBalance) }}
+                            </td>
+                        </tr>
+                    @endif
+                </table>
+            </div>
+        @endif
+    </div>
+
+    <!-- Official Warranty Policy & Store Terms -->
+    <div class="terms-card">
+        <div class="terms-title">Official Warranty Policy &amp; Store Terms</div>
+        <table class="terms-table">
+            @foreach($termRows as $pair)
+                <tr>
+                    <td>&bull; {{ $pair[0] }}</td>
+                    <td>@if(isset($pair[1])) &bull; {{ $pair[1] }} @endif</td>
+                </tr>
+            @endforeach
+        </table>
+    </div>
+
+    <!-- Official Signatures & Stamp Block -->
     <table class="signatures-table">
         <tr>
             <td>
-                <div class="sig-line"></div>
-                <div class="sig-label">Customer Acceptance & Signature</div>
-                <div class="sig-sub">I confirm items received in good order & accept warranty terms</div>
+                <div class="sig-line">
+                    <div class="sig-label">Customer Acceptance Signature</div>
+                    <div class="sig-sub">I confirm items received in good order &amp; accept warranty terms</div>
+                </div>
             </td>
             <td>
-                <div class="sig-line"></div>
-                <div class="sig-label">Authorized Store Stamp & Signature</div>
-                <div class="sig-sub">SmartPOS Sales & Verification Desk</div>
+                <div class="sig-line">
+                    <div class="sig-label">Authorized Signature &amp; Official Stamp</div>
+                    <div class="sig-sub">{{ $receipt->storeName }} Sales &amp; Verification Desk</div>
+                </div>
             </td>
         </tr>
     </table>
 
-    <!-- Footer Note -->
-    <div class="footer-note">
-        <strong>{{ $receipt->footerNote }}</strong> • This receipt serves as an official proof of purchase and warranty certificate. Powered by SmartPOS.
-    </div>
+    <!-- Bottom Footer & Barcode -->
+    <table class="footer-table">
+        <tr>
+            <td style="width: 72%;">
+                @if(!empty($receipt->footerNote)){{ $receipt->footerNote }} &bull; @endif{{ $receipt->storeName }} &bull; Official Sales &amp; Warranty Document
+            </td>
+            <td style="width: 28%; text-align: right;">
+                <div style="display: inline-block; text-align: center;">
+                    <table style="border-collapse: collapse; margin: 0 auto;" cellpadding="0" cellspacing="0">
+                        <tr>
+                            @foreach($codes as $code)
+                                @php $pat = $c128Patterns[$code] ?? '212222'; @endphp
+                                @for($j = 0; $j < strlen($pat); $j++)
+                                    @php $w = (int) $pat[$j]; @endphp
+                                    <td style="width: {{ $w * 1.1 }}px; height: 20px; padding: 0; background: {{ $j % 2 === 0 ? '#334155' : 'transparent' }};"></td>
+                                @endfor
+                            @endforeach
+                        </tr>
+                    </table>
+                    <div class="font-mono" style="font-size: 7.5px; color: #334155; margin-top: 2px;">{{ $barcodeText }}</div>
+                </div>
+            </td>
+        </tr>
+    </table>
 
 </body>
 </html>

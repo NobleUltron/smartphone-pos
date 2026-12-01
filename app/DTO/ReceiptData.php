@@ -61,14 +61,16 @@ class ReceiptData
         $storePhone = $customSettings['shop_phone'] ?? Setting::get('shop_phone', '+256 700 000 000');
         $storeEmail = $customSettings['store_email'] ?? ($customSettings['shop_email'] ?? Setting::get('store_email', Setting::get('shop_email')));
         $tinNumber = $customSettings['tin_number'] ?? Setting::get('tin_number');
-        $storeLogo = $customSettings['store_logo'] ?? Setting::getLogoUrl();
+        $rawLogo = $customSettings['store_logo'] ?? Setting::get('store_logo');
+        $storeLogo = ($rawLogo && str_starts_with($rawLogo, 'data:image'))
+            ? $rawLogo
+            : ($customSettings['store_logo'] ?? Setting::getLogoUrl());
         $currency = $customSettings['currency_symbol'] ?? Setting::get('currency_symbol', 'UGX');
         $footerNote = $customSettings['receipt_footer'] ?? Setting::get('receipt_footer', 'Thank you for shopping with us!');
         $termsConditions = $customSettings['terms_conditions'] ?? Setting::getTermsConditions();
 
-        $dateTime = $sale->sale_date 
-            ? $sale->sale_date->format('d/m/Y H:i') 
-            : ($sale->created_at ? $sale->created_at->format('d/m/Y H:i') : date('d/m/Y H:i'));
+        $dt = $sale->sale_date ?? $sale->created_at ?? now();
+        $dateTime = $dt->copy()->timezone('Africa/Kampala')->format('m/d/Y, h:i A');
 
         $cashierName = $sale->user?->name ?? 'System';
 
