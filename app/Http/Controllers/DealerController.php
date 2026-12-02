@@ -1149,6 +1149,22 @@ class DealerController extends Controller
                 if (isset($validated['wholesale_cost']) && $validated['wholesale_cost'] !== null) {
                     $updateData['wholesale_cost'] = $validated['wholesale_cost'];
                     $updateData['dealer_price'] = $validated['wholesale_cost'];
+
+                    if ($item->quantity_sold > 0) {
+                        $totalOwedForSold = floatval($validated['wholesale_cost']) * intval($item->quantity_sold);
+                        $alreadyPaid = floatval($item->settlement_amount ?? 0);
+
+                        if ($alreadyPaid >= $totalOwedForSold) {
+                            $updateData['settlement_status'] = 'Settled';
+                            if (!$item->settled_at) {
+                                $updateData['settled_at'] = now();
+                            }
+                        } elseif ($alreadyPaid > 0) {
+                            $updateData['settlement_status'] = 'Partial';
+                        } else {
+                            $updateData['settlement_status'] = 'Unpaid';
+                        }
+                    }
                 }
                 if (isset($validated['retail_price']) && $validated['retail_price'] !== null) {
                     $updateData['retail_price'] = $validated['retail_price'];

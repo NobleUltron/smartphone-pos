@@ -973,7 +973,7 @@ export default function Show({
                                             </div>
                                         </div>
 
-                                        {viewItem.type === 'serialized' && (
+                                        {viewItem.type === 'serialized' && viewItem.status === 'Pending' && (
                                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                                                 <div>
                                                     <span className="block text-xs font-bold text-slate-500 uppercase">Condition</span>
@@ -1012,7 +1012,7 @@ export default function Show({
 
                                 <div className="mt-8 flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
                                     <Button variant="secondary" onClick={closeViewModal}>Close</Button>
-                                    {viewItem.status === 'Pending' && (
+                                    {(viewItem.status === 'Pending' || (viewItem.direction === 'inward' && viewItem.status === 'Sold')) && (
                                         <Button variant="primary" icon={Edit2} onClick={() => setIsEditing(true)}>Edit Details</Button>
                                     )}
                                 </div>
@@ -1048,7 +1048,7 @@ export default function Show({
                                             </div>
                                         </div>
 
-                                        {viewItem.type === 'serialized' && (
+                                        {viewItem.type === 'serialized' && viewItem.status === 'Pending' && (
                                             <>
                                                 <div>
                                                     <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">IMEI / Serial Number *</label>
