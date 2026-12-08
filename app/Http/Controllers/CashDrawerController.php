@@ -27,6 +27,9 @@ class CashDrawerController extends Controller
 
         // Calculate expected cash and sales across all payment channels if a drawer is open
         if ($activeDrawer) {
+            $treasury = $activeDrawer->getTreasuryAdjustments();
+            $activeDrawer->treasury_inflows = $treasury['treasury_inflows'];
+            $activeDrawer->treasury_outflows = $treasury['treasury_outflows'];
             $activeDrawer->calculated_expected = $activeDrawer->calculateExpectedCash();
 
             $cashSales = (float) Sale::where('cash_drawer_id', $activeDrawer->id)

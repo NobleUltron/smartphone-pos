@@ -94,13 +94,15 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
 
     const refundExpenses = Number(activeDrawer?.expenses?.filter(e => isRefundCategory(e.category)).reduce((a, b) => a + Number(b.amount), 0) || 0);
     const operatingExpenses = Number(activeDrawer?.expenses?.filter(e => !isRefundCategory(e.category) && e.category !== 'Cash In').reduce((a, b) => a + Number(b.amount), 0) || 0);
-    const totalExpenses = operatingExpenses + refundExpenses;
+    const treasuryInflows = Number(activeDrawer?.treasury_inflows || 0);
+    const treasuryOutflows = Number(activeDrawer?.treasury_outflows || 0);
+    const totalExpenses = operatingExpenses + refundExpenses + treasuryOutflows;
     const cashIns = Number(activeDrawer?.expenses?.filter(e => e.category === 'Cash In').reduce((a, b) => a + Number(b.amount), 0) || 0);
 
     // Handle 0 correctly for calculated_expected
     const expectedCash = activeDrawer?.calculated_expected !== undefined && activeDrawer?.calculated_expected !== null
         ? Number(activeDrawer.calculated_expected)
-        : (startingCash + cashSales + cashIns - refundExpenses - operatingExpenses);
+        : (startingCash + cashSales + cashIns + treasuryInflows - refundExpenses - operatingExpenses - treasuryOutflows);
 
     const countedCash = Number(closeForm.data.actual_cash || 0);
     const variance = closeForm.data.actual_cash !== '' ? (countedCash - expectedCash) : 0;
@@ -681,6 +683,18 @@ export default function Index({ auth, activeDrawer, accounts = [] }) {
                                             <div className="flex justify-between text-rose-600 dark:text-rose-400">
                                                 <span>− Shift Expenses:</span>
                                                 <span className="font-bold">-UGX {operatingExpenses.toLocaleString()}</span>
+                                            </div>
+                                        )}
+                                        {treasuryInflows > 0 && (
+                                            <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
+                                                <span>+ Treasury Transfers / Deposits In:</span>
+                                                <span className="font-bold">+UGX {treasuryInflows.toLocaleString()}</span>
+                                            </div>
+                                        )}
+                                        {treasuryOutflows > 0 && (
+                                            <div className="flex justify-between text-rose-600 dark:text-rose-400">
+                                                <span>− Treasury Transfers / Withdrawals:</span>
+                                                <span className="font-bold">-UGX {treasuryOutflows.toLocaleString()}</span>
                                             </div>
                                         )}
                                         <div className="pt-1.5 mt-1 border-t border-slate-200 dark:border-slate-700 flex justify-between font-extrabold text-indigo-700 dark:text-indigo-300">
