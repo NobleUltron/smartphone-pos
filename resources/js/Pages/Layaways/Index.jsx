@@ -12,7 +12,8 @@ import Modal from '@/Components/Modal';
 import {
     Clock, CheckCircle2, FileText, DollarSign,
     Calendar, X, CreditCard, User, Package,
-    Wallet, Search, AlertTriangle, Wrench, MessageCircle
+    Wallet, Search, AlertTriangle, Wrench, MessageCircle,
+    PackageCheck, Archive
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { buildLayawayReminderMessage, openWhatsApp } from '@/Utils/whatsapp';
@@ -22,6 +23,7 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
     const [selectedSale, setSelectedSale] = useState(null);
     const [searchQuery, setSearchQuery] = useState(filters.search || '');
     const [statusFilter, setStatusFilter] = useState(filters.status || 'active');
+    const [togglingId, setTogglingId] = useState(null);
     const isInitialRender = useRef(true);
 
     const rows = Array.isArray(layaways) ? layaways : (layaways?.data || []);
@@ -61,6 +63,36 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
         setSelectedSale(null);
         reset();
         clearErrors();
+    };
+
+    const handleToggleCollection = (sale) => {
+        const nextStatus = sale.collection_status === 'collected' ? 'pending' : 'collected';
+        setTogglingId(sale.id);
+        router.post(
+            route('layaways.collection.toggle', sale.id),
+            { collection_status: nextStatus },
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onSuccess: () => {
+                    toast.success(
+                        nextStatus === 'collected'
+                            ? 'Marked as Collected by customer'
+                            : 'Marked as Held in Store (Not Taken)'
+                    );
+                    if (selectedSale && selectedSale.id === sale.id) {
+                        setSelectedSale({
+                            ...selectedSale,
+                            collection_status: nextStatus,
+                            collected_at: nextStatus === 'collected' ? new Date().toISOString() : null,
+                            collected_by: nextStatus === 'collected' ? { id: auth?.user?.id, name: auth?.user?.name } : null,
+                        });
+                    }
+                },
+                onError: () => toast.error('Failed to update collection status.'),
+                onFinish: () => setTogglingId(null),
+            }
+        );
     };
 
     const submitPayment = (e) => {
@@ -194,9 +226,10 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
 
                 {/* Segmented Status Tabs */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="inline-flex items-center p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60 w-fit">
+                    <div className="inline-flex flex-wrap items-center p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/60 dark:border-slate-700/60 w-fit gap-0.5">
                         {[
                             { key: 'active', label: `Active (${summary?.active_layaways || 0})` },
+                            { key: 'awaiting_pickup', label: `Awaiting Pickup (${summary?.awaiting_pickup || 0})` },
                             { key: 'completed', label: `Completed (${summary?.completed_layaways || 0})` },
                             { key: 'all', label: 'All' },
                         ].map(tab => (
@@ -246,6 +279,7 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                         headers={[
                             'Invoice & Date',
                             'Customer Contact',
+                            'Handover Status',
                             { label: 'Total Sale', className: 'text-right' },
                             { label: 'Paid & Progress', className: 'text-right' },
                             { label: 'Balance', className: 'text-right' },
@@ -308,10 +342,46 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                                             </div>
                                         </div>
                                     </td>
+                                    <td>
+                                        <div className="flex flex-col items-start gap-1">
+                                            {sale.collection_status === 'collected' ? (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                                                    <PackageCheck size={12} /> Collected
+                                                </span>
+                                            ) : (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">
+                                                    <Archive size={12} /> Held in Store
+                                                </span>
+                                            )}
+                                            {sale.collection_status === 'collected' && sale.collected_at && (
+                                                <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                                                    {new Date(sale.collected_at).toLocaleDateString()}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </td>
                                     <td className="text-right">
                                         <span className="font-bold text-slate-900 dark:text-white text-sm">
                                             UGX {Number(sale.final_amount).toLocaleString()}
                                         </span>
+                                    </td>
+                                    <td>
+                                        <div className="flex flex-col items-start gap-1">
+                                            {sale.collection_status === 'collected' ? (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                                                    <PackageCheck size={12} /> Collected
+                                                </span>
+                                            ) : (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">
+                                                    <Archive size={12} /> Held in Store
+                                                </span>
+                                            )}
+                                            {sale.collection_status === 'collected' && sale.collected_at && (
+                                                <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                                                    {new Date(sale.collected_at).toLocaleDateString()}
+                                                </span>
+                                            )}
+                                        </div>
                                     </td>
                                     <td className="text-right">
                                         <div className="flex flex-col items-end gap-1">
@@ -329,6 +399,24 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                                             </div>
                                         </div>
                                     </td>
+                                    <td>
+                                        <div className="flex flex-col items-start gap-1">
+                                            {sale.collection_status === 'collected' ? (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                                                    <PackageCheck size={12} /> Collected
+                                                </span>
+                                            ) : (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">
+                                                    <Archive size={12} /> Held in Store
+                                                </span>
+                                            )}
+                                            {sale.collection_status === 'collected' && sale.collected_at && (
+                                                <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                                                    {new Date(sale.collected_at).toLocaleDateString()}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </td>
                                     <td className="text-right">
                                         {isPaid ? (
                                             <Badge variant="success">Paid in Full</Badge>
@@ -336,8 +424,39 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                                             <Badge variant="warning">UGX {balance.toLocaleString()}</Badge>
                                         )}
                                     </td>
+                                    <td>
+                                        <div className="flex flex-col items-start gap-1">
+                                            {sale.collection_status === 'collected' ? (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                                                    <PackageCheck size={12} /> Collected
+                                                </span>
+                                            ) : (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">
+                                                    <Archive size={12} /> Held in Store
+                                                </span>
+                                            )}
+                                            {sale.collection_status === 'collected' && sale.collected_at && (
+                                                <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                                                    {new Date(sale.collected_at).toLocaleDateString()}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </td>
                                     <td className="text-right">
                                         <div className="flex items-center justify-end gap-2">
+                                            <button
+                                                type="button"
+                                                disabled={togglingId === sale.id}
+                                                onClick={() => handleToggleCollection(sale)}
+                                                className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-colors whitespace-nowrap disabled:opacity-50 ${
+                                                    sale.collection_status === 'collected'
+                                                        ? 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                                        : 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
+                                                }`}
+                                                title={sale.collection_status === 'collected' ? 'Undo and mark as Held in Store' : 'Mark device as collected by customer'}
+                                            >
+                                                {sale.collection_status === 'collected' ? 'Mark Held' : 'Mark Collected'}
+                                            </button>
                                             {!isPaid && (
                                                 <button
                                                     type="button"
@@ -409,6 +528,26 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                                         <div className="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                                             <div className={`h-full rounded-full ${isPaid ? 'bg-emerald-500' : 'bg-amber-500'}`} style={{ width: `${pct}%` }} />
                                         </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-2 text-xs">
+                                        {sale.collection_status === 'collected' ? (
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                                                <PackageCheck size={12} /> Collected
+                                            </span>
+                                        ) : (
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">
+                                                <Archive size={12} /> Held in Store (Not Taken)
+                                            </span>
+                                        )}
+                                        <button
+                                            type="button"
+                                            disabled={togglingId === sale.id}
+                                            onClick={() => handleToggleCollection(sale)}
+                                            className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline disabled:opacity-50"
+                                        >
+                                            {sale.collection_status === 'collected' ? 'Mark Held' : 'Mark Collected'}
+                                        </button>
                                     </div>
 
                                     <button
@@ -504,6 +643,45 @@ export default function LayawaysIndex({ auth, layaways, summary, filters = {}, h
                                             UGX {selectedBalance.toLocaleString()}
                                         </p>
                                     </div>
+                                </div>
+
+                                {/* Device Collection / Handover Status Card */}
+                                <div className={`p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3 ${
+                                    selectedSale.collection_status === 'collected'
+                                        ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70'
+                                        : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/70'
+                                }`}>
+                                    <div className="flex items-center gap-2.5">
+                                        {selectedSale.collection_status === 'collected' ? (
+                                            <PackageCheck size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                        ) : (
+                                            <Archive size={18} className="text-amber-600 dark:text-amber-400 shrink-0" />
+                                        )}
+                                        <div>
+                                            <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+                                                {selectedSale.collection_status === 'collected'
+                                                    ? 'Device Collected by Customer'
+                                                    : 'Device Held in Store (Not Taken)'}
+                                            </p>
+                                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                                                {selectedSale.collection_status === 'collected' && selectedSale.collected_at
+                                                    ? `Handed over on ${new Date(selectedSale.collected_at).toLocaleString()}${selectedSale.collected_by?.name ? ` by ${selectedSale.collected_by.name}` : ''}`
+                                                    : 'Customer has not physically picked up the item yet.'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        disabled={togglingId === selectedSale.id}
+                                        onClick={() => handleToggleCollection(selectedSale)}
+                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap disabled:opacity-50 ${
+                                            selectedSale.collection_status === 'collected'
+                                                ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                                : 'bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700'
+                                        }`}
+                                    >
+                                        {selectedSale.collection_status === 'collected' ? 'Mark Not Taken' : 'Mark Collected'}
+                                    </button>
                                 </div>
 
                                 {/* Layaway Itemized Products */}

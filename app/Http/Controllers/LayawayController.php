@@ -14,7 +14,7 @@ class LayawayController extends Controller
     public function index(Request $request)
     {
         $status = $request->input('status', 'active');
-        if (!in_array($status, ['active', 'completed', 'all'], true)) {
+        if (!in_array($status, ['active', 'awaiting_pickup', 'completed', 'all'], true)) {
             $status = 'active';
         }
         $search = trim((string) $request->input('search', ''));
@@ -29,6 +29,16 @@ class LayawayController extends Controller
         $totalCollected = (float) $activeSales->sum('layaway_payments_sum_amount_paid');
         $outstandingBalance = max(0, $totalValue - $totalCollected);
 
+        $layawayScope = function ($q) {
+            $q->where('payment_status', 'Partial')
+              ->orWhere('payment_method', 'Layaway')
+              ->orWhereHas('layawayPayments');
+        };
+
+        $awaitingPickupCount = Sale::where($layawayScope)
+            ->where('collection_status', 'pending')
+            ->count();
+
         $completedLayawaysCount = Sale::where('payment_status', 'Paid')
             ->where(function ($q) {
                 $q->where('payment_method', 'Layaway')
@@ -39,6 +49,7 @@ class LayawayController extends Controller
         // Main filtered query
         $query = Sale::with([
             'customer',
+            'collectedBy:id,name',
             'layawayPayments' => fn ($q) => $q->orderBy('payment_date', 'desc'),
             'saleItems.deviceImei.product.brand',
             'saleItems.product.brand',
@@ -46,6 +57,9 @@ class LayawayController extends Controller
 
         if ($status === 'active') {
             $query->where('payment_status', 'Partial');
+        } elseif ($status === 'awaiting_pickup') {
+            $query->where($layawayScope)
+                  ->where('collection_status', 'pending');
         } elseif ($status === 'completed') {
             $query->where('payment_status', 'Paid')
                   ->where(function ($q) {
@@ -53,11 +67,7 @@ class LayawayController extends Controller
                         ->orWhereHas('layawayPayments');
                   });
         } else {
-            $query->where(function ($q) {
-                $q->where('payment_status', 'Partial')
-                  ->orWhere('payment_method', 'Layaway')
-                  ->orWhereHas('layawayPayments');
-            });
+            $query->where($layawayScope);
         }
 
         if ($search !== '') {
@@ -96,6 +106,7 @@ class LayawayController extends Controller
             ],
             'summary' => [
                 'active_layaways' => $activeLayawaysCount,
+                'awaiting_pickup' => $awaitingPickupCount,
                 'completed_layaways' => $completedLayawaysCount,
                 'total_value' => $totalValue,
                 'total_collected' => $totalCollected,
@@ -199,5 +210,39 @@ class LayawayController extends Controller
             Log::error('Layaway Payment Error: ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine());
             return redirect()->back()->withErrors(['error' => 'Failed to record payment.']);
         }
+    }
+
+    public function toggleCollection(Request $request, Sale $sale)
+    {
+        $validated = $request->validate([
+            'collection_status' => 'required|in:pending,collected',
+        ]);
+
+        $isCollected = $validated['collection_status'] === 'collected';
+
+        $sale->update([
+            'collection_status' => $validated['collection_status'],
+            'collected_at' => $isCollected ? now() : null,
+            'collected_by' => $isCollected ? auth()->id() : null,
+        ]);
+
+        \App\Models\ActivityLog::log(
+            $isCollected ? 'layaway_collected' : 'layaway_held',
+            'Layaways',
+            $isCollected
+                ? "Marked Layaway Sale #{$sale->id} as Collected by customer"
+                : "Marked Layaway Sale #{$sale->id} as Held in Store (Not Taken)",
+            [
+                'sale_id' => $sale->id,
+                'collection_status' => $validated['collection_status'],
+            ]
+        );
+
+        return redirect()->back()->with(
+            'success',
+            $isCollected
+                ? 'Device marked as Collected by customer.'
+                : 'Device marked as Held in Store (Not Taken).'
+        );
     }
 }

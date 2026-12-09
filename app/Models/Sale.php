@@ -19,6 +19,9 @@ class Sale extends Model
         'final_amount', 
         'payment_method', 
         'payment_status', 
+        'collection_status',
+        'collected_at',
+        'collected_by',
         'tendered_amount',
         'sale_date', 
         'cash_drawer_id',
@@ -27,7 +30,13 @@ class Sale extends Model
 
     protected $casts = [
         'sale_date' => 'datetime',
+        'collected_at' => 'datetime',
     ];
+
+    public function collectedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'collected_by');
+    }
 
     public function user(): BelongsTo
     {

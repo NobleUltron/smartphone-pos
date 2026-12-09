@@ -362,6 +362,7 @@ Route::middleware('auth')->group(function () {
         
         Route::get('/layaways', [\App\Http\Controllers\LayawayController::class, 'index'])->name('layaways.index');
         Route::post('/layaways/{sale}/payments', [\App\Http\Controllers\LayawayController::class, 'storePayment'])->name('layaways.payments.store');
+        Route::post('/layaways/{sale}/collection', [\App\Http\Controllers\LayawayController::class, 'toggleCollection'])->name('layaways.collection.toggle');
 
         // B2B Quotations
         Route::get('/quotations', [\App\Http\Controllers\QuotationController::class, 'index'])->name('quotations.index');

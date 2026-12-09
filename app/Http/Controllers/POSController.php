@@ -254,6 +254,9 @@ class POSController extends Controller
                 'final_amount' => $final,
                 'payment_method' => $request->payment_method,
                 'payment_status' => $request->payment_method === 'Layaway' ? 'Partial' : 'Paid',
+                'collection_status' => $request->payment_method === 'Layaway' ? 'pending' : 'collected',
+                'collected_at' => $request->payment_method === 'Layaway' ? null : now(),
+                'collected_by' => $request->payment_method === 'Layaway' ? null : auth()->id(),
                 'tendered_amount' => $request->tendered_amount,
             ]);
 
